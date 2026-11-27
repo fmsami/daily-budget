@@ -233,7 +233,8 @@
 
   /* Add form */
   .magic { position: relative; margin-bottom: 14px; }
-  .magic .field { padding-right: 56px; }
+  .magic .field { padding-right: 100px; }
+  .magic .scan { right: 52px; background: var(--soft); color: var(--accent2); }
   .magic button { position: absolute; right: 6px; top: 6px; width: 40px; height: 38px; border-radius: 12px;
                   background: var(--grad); color: #fff; font-weight: 800; font-size: 17px; }
   .magic button:active { transform: scale(.92); }
@@ -730,6 +731,30 @@
   .insights li > span:first-child { color: var(--accent2); }
   .insights li > span:first-child .i { width: 18px; height: 18px; vertical-align: -3px; }
   .magic button .i { width: 20px; height: 20px; stroke-width: 2.4; }
+  .magic .scan .i { stroke-width: 2.2; }
+  /* Photo scanning */
+  .scgroup { display: flex; gap: 10px; align-items: center; margin: 4px 0 10px; font-size: 14px; font-weight: 600; color: var(--muted); }
+  .scgroup img { width: 44px; height: 44px; object-fit: cover; border-radius: 12px; flex: none; background: var(--soft); }
+  .scrow { border: 1px solid var(--line); border-radius: 18px; padding: 10px; margin-bottom: 10px; display: grid; gap: 8px; transition: opacity .2s; }
+  .scrow.off { opacity: .5; }
+  .scrow .top { display: flex; gap: 8px; align-items: center; }
+  .scrow .top .note-f { flex: 1; min-width: 0; }
+  .scrow .field { min-height: 44px; padding: 9px 12px; font-size: 15px; border-radius: 12px; }
+  .scrow .field + .field { margin-top: 0; }
+  .scrow .amt { flex: 0 0 92px; text-align: right; font-weight: 700; }
+  .scrow .tick { width: 24px; height: 24px; flex: none; accent-color: var(--accent); }
+  .scrow small { color: var(--muted); font-size: 13px; padding: 0 4px; }
+  .scrow small .i { width: 14px; height: 14px; vertical-align: -2px; color: #d97706; }
+  .scfail { font-size: 14px; color: #9a3412; background: #fff7ed; border-radius: 14px; padding: 10px 12px; margin-bottom: 10px; }
+  #scanSheet .btnrow { position: sticky; bottom: calc(-20px - env(safe-area-inset-bottom)); background: #fff;
+                       margin: 12px -20px calc(-20px - env(safe-area-inset-bottom)); padding: 10px 20px calc(20px + env(safe-area-inset-bottom)); }
+  #scanSheet .btnrow button { white-space: nowrap; padding: 0 14px; }
+  #scAdd { flex: 1.6; }
+  .scbusy { text-align: center; padding: 22px 0 10px; color: var(--muted); font-weight: 600; }
+  .scbusy .i { display: block; width: 34px; height: 34px; margin: 0 auto 12px; color: var(--accent); animation: spin 1s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .primary .i, .secondary .i { width: 20px; height: 20px; vertical-align: -4px; margin-right: 4px; }
+  .note a { color: var(--accent2); font-weight: 600; }
   .searchwrap { position: relative; margin-bottom: 4px; }
   .searchwrap > .i { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; color: var(--muted); pointer-events: none; }
   .searchwrap .field { padding-left: 44px; }
@@ -757,6 +782,7 @@
 <symbol id="i-briefcase" viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /> <rect width="20" height="14" x="2" y="6" rx="2" /></symbol>
 <symbol id="i-bus" viewBox="0 0 24 24"><path d="M8 6v6" /> <path d="M15 6v6" /> <path d="M2 12h19.6" /> <path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3" /> <circle cx="7" cy="18" r="2" /> <path d="M9 18h5" /> <circle cx="16" cy="18" r="2" /></symbol>
 <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z" /> <circle cx="12" cy="13" r="3" /></symbol>
 <symbol id="i-car" viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2" /> <circle cx="7" cy="17" r="2" /> <path d="M9 17h6" /> <circle cx="17" cy="17" r="2" /></symbol>
 <symbol id="i-chart-column" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16" /> <path d="M18 17V9" /> <path d="M13 17V5" /> <path d="M8 17v-3" /></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
@@ -787,6 +813,7 @@
 <symbol id="i-landmark" viewBox="0 0 24 24"><path d="M10 18v-7" /> <path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z" /> <path d="M14 18v-7" /> <path d="M18 18v-7" /> <path d="M3 22h18" /> <path d="M6 18v-7" /></symbol>
 <symbol id="i-laugh" viewBox="0 0 24 24"><path d="M15 10V9" /> <path d="M7.084 14.302a5.12 5.12 0 009.833 0 .24.24 0 00-.235-.302H7.32a.24.24 0 00-.235.302" /> <path d="M9 10V9" /> <circle cx="12" cy="12" r="10" /></symbol>
 <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20a10 10 0 0010-10 25.9 25.9 0 00-1.04-7.281 1 1 0 00-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0011 20" /> <path d="M2 21a5 5 0 012.911-4.544C7.613 15.212 8.351 15.24 11 13" /></symbol>
+<symbol id="i-loader-circle" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-6.219-8.56" /></symbol>
 <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /></symbol>
 <symbol id="i-luggage" viewBox="0 0 24 24"><path d="M6 20a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2" /> <path d="M8 18V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v14" /> <path d="M10 20h4" /> <circle cx="16" cy="20" r="2" /> <circle cx="8" cy="20" r="2" /></symbol>
 <symbol id="i-meh" viewBox="0 0 24 24"><path d="M15 10V9" /> <path d="M8 16h8" /> <path d="M9 10V9" /> <circle cx="12" cy="12" r="10" /></symbol>
@@ -804,6 +831,7 @@
 <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M12 17V7" /> <path d="M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8" /> <path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z" /></symbol>
 <symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4" /> <path d="M3 11v-1a4 4 0 0 1 4-4h14" /> <path d="m7 22-4-4 4-4" /> <path d="M21 13v1a4 4 0 0 1-4 4H3" /></symbol>
 <symbol id="i-save" viewBox="0 0 24 24"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" /> <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" /> <path d="M7 3v4a1 1 0 0 0 1 1h7" /></symbol>
+<symbol id="i-scan-line" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2" /> <path d="M17 3h2a2 2 0 0 1 2 2v2" /> <path d="M21 17v2a2 2 0 0 1-2 2h-2" /> <path d="M7 21H5a2 2 0 0 1-2-2v-2" /> <path d="M7 12h10" /></symbol>
 <symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3" /> <path d="M8.12 8.12 12 12" /> <path d="M20 4 8.12 15.88" /> <circle cx="6" cy="18" r="3" /> <path d="M14.8 14.8 20 20" /></symbol>
 <symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></symbol>
 <symbol id="i-settings" viewBox="0 0 24 24"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /> <circle cx="12" cy="12" r="3" /></symbol>
@@ -946,6 +974,7 @@
     <div class="card">
       <div class="magic">
         <input class="field" id="magic" type="text" placeholder="Type it: “tea 20”, “uber 250”" autocomplete="off" enterkeyhint="done">
+        <button class="scan" id="scanBtn" aria-label="Scan a receipt or screenshot"><svg class="i" aria-hidden="true"><use href="#i-scan-line"/></svg></button>
         <button id="magicGo" aria-label="Add"><svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
       </div>
       <div class="quick hidden" id="quick">
@@ -1336,6 +1365,26 @@
         <p class="note end">Tap one of your categories to remove it.</p>
       </div>
 
+      <h2>Photo reader</h2>
+      <div class="card">
+        <p class="note" style="margin: 0 4px 12px">Tap the scan button on the Today screen to add expenses from photos of receipts, bKash or Nagad screens and handwritten notes. Pick who reads them:</p>
+        <div class="chips" id="aiProv"></div>
+        <p class="note" id="aiProvNote" style="margin: 0 4px 14px"></p>
+        <div id="aiKeyWrap" class="hidden">
+          <label class="row"><span id="aiKeyLabel">API key</span>
+            <input class="field" id="aiKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false">
+          </label>
+          <label class="row"><span>Model</span>
+            <input class="field" id="aiModel" type="text" autocomplete="off" autocapitalize="off" spellcheck="false">
+          </label>
+          <div class="btnrow" style="margin-top: 0">
+            <button class="danger hidden" id="aiKeyRemove">Remove key</button>
+            <button class="primary" id="aiKeySave">Save and use</button>
+          </div>
+          <p class="note end">Your key stays on this phone. It is never put in backups or exports.</p>
+        </div>
+      </div>
+
       <h2>App lock</h2>
       <div class="card">
         <p class="note" id="pinState" style="margin: 0 4px 12px"></p>
@@ -1509,6 +1558,25 @@
   </div>
 </div>
 
+<div class="modal hidden" id="scanSheet">
+  <div class="sheet">
+    <h3 id="scTitle">Scan to add</h3>
+    <p id="scSub"></p>
+    <div id="scStart">
+      <button class="primary wide" id="scPick"><svg class="i" aria-hidden="true"><use href="#i-camera"/></svg> Take or choose photos</button>
+      <input type="file" id="scFile" accept="image/*" multiple class="hidden">
+      <p class="note" id="scHint"></p>
+    </div>
+    <div id="scBusy" class="scbusy hidden"><svg class="i" aria-hidden="true"><use href="#i-loader-circle"/></svg><span id="scBusyText">Reading…</span></div>
+    <div id="scReview" class="hidden"><div id="scRows"></div></div>
+    <div class="btnrow">
+      <button class="secondary" id="scClose">Close</button>
+      <button class="secondary hidden" id="scMore"><svg class="i" aria-hidden="true"><use href="#i-camera"/></svg> More</button>
+      <button class="primary hidden" id="scAdd">Add</button>
+    </div>
+  </div>
+</div>
+
 <div class="modal hidden" id="limitSheet">
   <div class="sheet">
     <h3>Monthly limits</h3>
@@ -1538,6 +1606,7 @@
   </div>
 </div>
 
+<script src="reader.js"></script>
 <script>
 (() => {
   const STORE = 'dailyBudget.v1';
@@ -2176,6 +2245,302 @@
   $('dayPrev').addEventListener('click', () => goDay(addDays(curDay, -1)));
   $('dayNext').addEventListener('click', () => goDay(addDays(curDay, 1)));
   $('dayPick').addEventListener('change', e => { if (e.target.value) goDay(e.target.value); });
+
+  // ---------- photo scanning ----------
+  // Settings for the photo reader live apart from the budget data, so API keys never land in backups.
+  const READER = 'dailyBudget.reader';
+  const VENDOR = './vendor/';
+  const PR = typeof PhotoReader === 'undefined' ? null : PhotoReader;
+  const PROV = PR ? PR.PROVIDERS : { device: { name: 'On this phone' } };
+  function loadReader() {
+    try {
+      const c = JSON.parse(localStorage.getItem(READER));
+      if (c && PROV[c.provider]) return { keys: {}, models: {}, ...c };
+    } catch (e) { /* fall through */ }
+    return { provider: 'device', keys: {}, models: {} };
+  }
+  let rc = loadReader();
+  const saveReader = () => { try { localStorage.setItem(READER, JSON.stringify(rc)); } catch (e) { /* storage full or blocked */ } };
+  const modelOf = p => rc.models[p] || PROV[p].model;
+  const PROV_NOTES = {
+    device: 'Free and private: photos never leave your phone, and it works without internet once loaded. It finds one amount per photo, so check it before adding. The first scan downloads the reader (about 8 MB).',
+    claude: 'The most accurate: reads several transactions in one photo, Bangla too. Uses your own Anthropic API key, roughly 2 to 3 US cents per photo on your Anthropic bill. Photos are sent to Anthropic to be read.',
+    openai: 'Reads several transactions in one photo. Uses your own OpenAI API key; the default model costs a fraction of a cent per photo. Photos are sent to OpenAI to be read.',
+    gemini: 'Reads several transactions in one photo. Uses your own Google AI Studio key, which usually includes some free use each day. Photos are sent to Google to be read.',
+  };
+  let aiSel = rc.provider;
+  function renderReader() {
+    if (!PR) return;
+    $('aiProv').innerHTML = Object.entries(PROV).map(([id, p]) =>
+      `<button class="chip${id === aiSel ? ' on' : ''}" data-prov="${id}">${ic(id === 'device' ? 'smartphone' : 'sparkles')} ${esc(p.name)}${id === rc.provider ? ' ' + ic('check') : ''}</button>`).join('');
+    const p = PROV[aiSel];
+    $('aiProvNote').innerHTML = esc(PROV_NOTES[aiSel])
+      + (p.keyUrl ? ` <a href="${p.keyUrl}" target="_blank" rel="noopener">Get a key</a>` : '');
+    const ai = aiSel !== 'device';
+    $('aiKeyWrap').classList.toggle('hidden', !ai);
+    if (!ai) return;
+    const saved = rc.keys[aiSel];
+    $('aiKeyLabel').textContent = `${p.name} API key`;
+    $('aiKey').value = '';
+    $('aiKey').placeholder = saved ? `Saved, ends in ${saved.slice(-4)}` : `Paste it here (${p.keyHint})`;
+    $('aiModel').value = modelOf(aiSel);
+    $('aiKeyRemove').classList.toggle('hidden', !saved);
+    $('aiKeySave').textContent = saved && rc.provider === aiSel ? 'Save' : 'Save and use';
+  }
+  if (PR) {
+    $('aiProv').addEventListener('click', e => {
+      const b = e.target.closest('[data-prov]');
+      if (!b) return;
+      aiSel = b.dataset.prov;
+      if (aiSel === 'device' || rc.keys[aiSel]) {
+        rc.provider = aiSel; saveReader();
+        toast(aiSel === 'device' ? 'Photos are read on this phone' : `${PROV[aiSel].name} reads your photos`);
+      }
+      renderReader();
+    });
+    $('aiKeySave').addEventListener('click', () => {
+      const key = $('aiKey').value.trim();
+      if (!key && !rc.keys[aiSel]) { $('aiKey').focus(); toast('Paste your API key first'); return; }
+      if (key) rc.keys[aiSel] = key;
+      const model = $('aiModel').value.trim();
+      if (model && model !== PROV[aiSel].model) rc.models[aiSel] = model; else delete rc.models[aiSel];
+      rc.provider = aiSel; saveReader();
+      $('aiKey').blur();
+      renderReader();
+      toast(`${PROV[aiSel].name} reads your photos`);
+    });
+    $('aiKeyRemove').addEventListener('click', () => {
+      delete rc.keys[aiSel];
+      if (rc.provider === aiSel) rc.provider = 'device';
+      saveReader(); renderReader();
+      toast('Key removed. Photos are read on this phone');
+    });
+  }
+
+  function scanSchema() {
+    return {
+      type: 'object', additionalProperties: false, required: ['transactions'],
+      properties: { transactions: { type: 'array', items: {
+        type: 'object', additionalProperties: false,
+        required: ['amount', 'direction', 'title', 'category', 'date', 'paid_with'],
+        properties: {
+          amount: { type: 'number' },
+          direction: { type: 'string', enum: ['spent', 'received'] },
+          title: { type: 'string' },
+          category: { type: 'string', enum: dailyCats().map(c => c.id) },
+          date: { type: 'string' },
+          paid_with: { type: 'string' },
+        },
+      } } },
+    };
+  }
+  function scanSystem() {
+    const cats = dailyCats().map(c => `${c.id} (${c.name})`).join(', ');
+    return `You read photos of money transactions for a personal budget app. The user's currency symbol is "${db.currency}".
+Photos can be shop receipts, restaurant bills, bKash, Nagad, Rocket or bank app screenshots, SMS alerts, or handwritten notes, in English or Bangla.
+List every separate transaction you can see:
+- A receipt or bill is one transaction: the final total actually paid (after VAT, service charge, tips and discounts), not each item.
+- A list (a statement, an app's history screen, a handwritten list) gives one transaction per line.
+- For mobile money, use the total that left the account, including any charge.
+amount: a positive number in the photo's currency; write Bangla digits as normal digits.
+direction: "spent" for money paid out (purchase, payment, send money, cash out, bill pay, recharge); "received" for money that came in (received money, cash in, refund, salary).
+title: a short note under 40 characters, like the shop or person and what it was for, in English if you can.
+category: the best fit from: ${cats}. Use "other" when unsure.
+date: YYYY-MM-DD if the photo shows the date, else "". Today is ${todayKey()}. Dates in Bangladesh are written day first.
+paid_with: the payment method or app if shown (bKash, Nagad, Rocket, card, cash, a bank name), else "".
+If nothing in the photo is a transaction, return an empty list.`;
+  }
+
+  let scanItems = [], scanFails = [], scanUrls = [], scanBusy = false, scanPhotoNo = 0;
+  const walletNamed = name => {
+    const n = (name || '').trim().toLowerCase();
+    if (!n) return null;
+    const w = db.wallets.find(x => x.name.toLowerCase().includes(n) || n.includes(x.name.toLowerCase()));
+    return w ? w.id : null;
+  };
+  function scanMode(mode) {
+    $('scStart').classList.toggle('hidden', mode !== 'start');
+    $('scBusy').classList.toggle('hidden', mode !== 'busy');
+    $('scReview').classList.toggle('hidden', mode !== 'review');
+    $('scMore').classList.toggle('hidden', mode !== 'review');
+    $('scAdd').classList.toggle('hidden', mode !== 'review');
+    $('scClose').textContent = mode === 'review' ? 'Cancel' : 'Close';
+  }
+  function openScan() {
+    if (!PR) { toast('Scanning needs a newer browser'); return; }
+    if (rc.provider !== 'device' && !rc.keys[rc.provider]) rc.provider = 'device';
+    const p = PROV[rc.provider];
+    scanItems = []; scanFails = []; scanPhotoNo = 0;
+    $('scTitle').textContent = 'Scan to add';
+    $('scSub').textContent = rc.provider === 'device'
+      ? 'Receipts, bKash or Nagad screens, handwritten notes. Read on this phone, free and private.'
+      : `Receipts, bKash or Nagad screens, handwritten notes. ${p.name} reads them and fills in the details.`;
+    $('scHint').innerHTML = `Reader: <b>${esc(p.name)}</b>. You check everything before it's added. <a href="#" id="scChange">Change reader</a>`;
+    scanMode('start');
+    $('scanSheet').classList.remove('hidden');
+  }
+  function closeScan() {
+    if (scanBusy) return;
+    $('scanSheet').classList.add('hidden');
+    scanUrls.forEach(u => URL.revokeObjectURL(u));
+    scanUrls = []; scanItems = []; scanFails = [];
+  }
+  function busyText(t) { $('scBusyText').textContent = t; }
+
+  async function scanFiles(files) {
+    const prov = rc.provider;
+    scanBusy = true;
+    scanMode('busy');
+    let stop = null;
+    for (let k = 0; k < files.length && !stop; k++) {
+      const n = scanPhotoNo++;
+      const label = files.length > 1 ? `photo ${k + 1} of ${files.length}` : 'your photo';
+      busyText(`Reading ${label}…`);
+      let img = null;
+      try {
+        img = await PR.prepare(files[k]);
+        scanUrls.push(img.url);
+        let txs;
+        if (prov === 'device') {
+          const text = await PR.ocr(img, { vendor: VENDOR, onProgress: p => busyText(`Reading ${label}… ${Math.round(p * 100)}%`) });
+          const g = PR.guessMoney(text);
+          // Transfers have no shop category; "charge" and "bill no" appear on most slips, so ignore them when guessing.
+          const cat = /^(Send Money|Cash Out)/.test(g.title) ? 'other'
+            : guessCat(g.title) || guessCat(text.replace(/bill\s*(no|number|#)|charge/gi, '')) || 'other';
+          txs = g.amount || g.title
+            ? [{ amount: g.amount, direction: g.received ? 'received' : 'spent', title: g.title, category: cat, date: g.date || '', paid_with: g.method }]
+            : [];
+        } else {
+          const res = await PR.ask(prov, { key: rc.keys[prov], model: modelOf(prov), system: scanSystem(),
+            prompt: 'Read the transactions in this photo.', schema: scanSchema(), img, vendor: VENDOR });
+          txs = Array.isArray(res && res.transactions) ? res.transactions : [];
+        }
+        if (!txs.length) scanFails.push({ photo: n, url: img.url, msg: 'No amount found in this photo.' });
+        for (const t of txs) {
+          const amount = Math.round((Math.abs(+t.amount) || 0) * 100) / 100;
+          const date = /^\d{4}-\d{2}-\d{2}$/.test(t.date || '') && t.date <= todayKey() && t.date >= '2000-01-01' ? t.date : curDay;
+          const dir = t.direction === 'received' ? 'in' : 'out';
+          const dupe = amount > 0 && (dir === 'out'
+            ? db.entries.some(e => e.date === date && Math.abs(e.amount - amount) < .01)
+            : db.incomes.some(i => i.date === date && Math.abs(i.amount - amount) < .01));
+          scanItems.push({
+            id: uid(), photo: n, url: img.url, amount, dir, dupe, on: amount > 0 && !dupe,
+            cat: dailyCats().some(c => c.id === t.category) ? t.category : 'other',
+            note: String(t.title || '').trim().slice(0, 60), date,
+            wallet: walletNamed(t.paid_with) || formWallet(),
+          });
+        }
+      } catch (err) {
+        const msg = err && err.message ? err.message : 'Something went wrong reading this photo.';
+        scanFails.push({ photo: n, url: img && img.url, msg });
+        if (err && (err.kind === 'key' || err.kind === 'offline')) stop = err;
+      }
+    }
+    scanBusy = false;
+    if (!scanItems.length && !scanFails.length) { scanMode('start'); return; }
+    renderScan();
+    scanMode('review');
+    if (stop) toast(stop.message);
+  }
+
+  function renderScan() {
+    const photos = [...new Set([...scanItems.map(i => i.photo), ...scanFails.map(f => f.photo)])].sort((a, b) => a - b);
+    const many = db.wallets.length > 1;
+    const catOpts = sel => dailyCats().map(c => `<option value="${c.id}"${c.id === sel ? ' selected' : ''}>${esc(c.name)}</option>`).join('');
+    const walOpts = sel => db.wallets.map(w => `<option value="${w.id}"${w.id === sel ? ' selected' : ''}>${esc(w.name)}</option>`).join('');
+    $('scRows').innerHTML = photos.map(p => {
+      const items = scanItems.filter(i => i.photo === p);
+      const fail = scanFails.find(f => f.photo === p);
+      const url = (items[0] || fail || {}).url;
+      const head = `<div class="scgroup">${url ? `<img src="${url}" alt="">` : ''}<span>Photo ${p + 1}${items.length ? ` · ${plural(items.length, 'transaction')} found` : ''}</span></div>`;
+      if (!items.length) return head + `<div class="scfail">${esc(fail ? fail.msg : 'Nothing found.')}</div>`;
+      return head + items.map(i => `
+        <div class="scrow${i.on ? '' : ' off'}" data-sid="${i.id}">
+          <div class="top">
+            <input type="checkbox" class="tick" data-f="on"${i.on ? ' checked' : ''} aria-label="Add this one">
+            <input class="field note-f" data-f="note" value="${esc(i.note)}" placeholder="What was it?" maxlength="60" autocomplete="off">
+            <input class="field num amt" data-f="amount" value="${i.amount || ''}" placeholder="0" inputmode="decimal" autocomplete="off" aria-label="Amount">
+          </div>
+          <div class="two">
+            <select class="field" data-f="dir" aria-label="Spent or money in"><option value="out"${i.dir === 'out' ? ' selected' : ''}>Spent</option><option value="in"${i.dir === 'in' ? ' selected' : ''}>Money in</option></select>
+            <select class="field" data-f="cat" aria-label="Category"${i.dir === 'in' ? ' disabled' : ''}>${catOpts(i.cat)}</select>
+          </div>
+          <div class="two">
+            <input class="field" type="date" data-f="date" value="${i.date}" max="${todayKey()}" aria-label="Date">
+            ${many ? `<select class="field" data-f="wallet" aria-label="Wallet">${walOpts(i.wallet)}</select>` : ''}
+          </div>
+          ${i.dupe ? `<small>${ic('triangle-alert')} Looks already added: same amount on the same day.</small>` : ''}
+        </div>`).join('');
+    }).join('');
+    renderScanBtn();
+  }
+  function renderScanBtn() {
+    const sel = scanItems.filter(i => i.on && i.amount > 0);
+    const outs = sel.filter(i => i.dir === 'out').length;
+    $('scAdd').textContent = !sel.length ? 'Add' : outs === sel.length ? `Add ${plural(outs, 'expense')}` : `Add ${sel.length}`;
+    $('scAdd').disabled = !sel.length;
+  }
+  function scanEdit(e) {
+    const row = e.target.closest('[data-sid]');
+    const f = e.target.dataset.f;
+    if (!row || !f) return;
+    const it = scanItems.find(i => i.id === row.dataset.sid);
+    if (!it) return;
+    const v = e.target.value;
+    if (f === 'on') it.on = e.target.checked;
+    else if (f === 'amount') { it.amount = parseAmt(v); if (e.type === 'change' && it.amount) it.on = true; }
+    else if (f === 'date') it.date = v && v <= todayKey() ? v : curDay;
+    else if (f === 'dir') { it.dir = v; row.querySelector('[data-f="cat"]').disabled = v === 'in'; }
+    else it[f] = v;
+    row.classList.toggle('off', !it.on);
+    const tick = row.querySelector('[data-f="on"]');
+    if (tick.checked !== it.on) tick.checked = it.on;
+    renderScanBtn();
+  }
+  $('scRows').addEventListener('input', scanEdit);
+  $('scRows').addEventListener('change', scanEdit);
+
+  $('scanBtn').addEventListener('click', openScan);
+  $('scPick').addEventListener('click', () => $('scFile').click());
+  $('scMore').addEventListener('click', () => $('scFile').click());
+  $('scFile').addEventListener('change', e => {
+    const files = [...e.target.files].filter(f => /^image\//.test(f.type) || /\.(heic|heif|jpe?g|png|webp)$/i.test(f.name)).slice(0, 10);
+    e.target.value = '';
+    if (files.length) scanFiles(files);
+  });
+  $('scHint').addEventListener('click', e => {
+    if (!e.target.closest('#scChange')) return;
+    e.preventDefault();
+    closeScan(); showTab('more'); showSec('settings');
+    requestAnimationFrame(() => $('aiProv').scrollIntoView({ block: 'center', behavior: 'smooth' }));
+  });
+  $('scClose').addEventListener('click', closeScan);
+  $('scanSheet').addEventListener('click', e => { if (e.target.id === 'scanSheet') closeScan(); });
+  $('scAdd').addEventListener('click', () => {
+    const sel = scanItems.filter(i => i.on && i.amount > 0);
+    if (!sel.length) return;
+    const added = { entries: [], incomes: [] };
+    for (const i of sel) {
+      const t = i.date === todayKey() ? Date.now() : timeOn(i.date);
+      if (i.dir === 'in') {
+        const x = { id: uid(), date: i.date, amount: i.amount, note: i.note || 'Money in', wallet: i.wallet, t };
+        db.incomes.push(x); added.incomes.push(x.id);
+      } else {
+        const x = { id: uid(), date: i.date, amount: i.amount, cat: i.cat, note: i.note, t, wallet: i.wallet };
+        db.entries.push(x); added.entries.push(x.id);
+        db.lastWallet = i.wallet;
+      }
+    }
+    save();
+    closeScan();
+    renderDay();
+    const n = sel.length;
+    toast(`Added ${plural(n, n === added.entries.length ? 'expense' : 'item')} from your photos`, () => {
+      db.entries = db.entries.filter(x => !added.entries.includes(x.id));
+      db.incomes = db.incomes.filter(x => !added.incomes.includes(x.id));
+      save(); renderDay();
+    });
+  });
 
   // ---------- trips ----------
   let curTrip = null, tripCat = 'food', tripPaidBy = 'You', tripSplit = new Set(), editingTrip = null;
@@ -3558,6 +3923,8 @@
     $('customCatList').innerHTML = db.customCats.length
       ? db.customCats.map(c => `<button class="chip" data-rmcat="${c.id}">${ic(c.icon)} ${esc(c.name)} ${ic('x')}</button>`).join('')
       : '<span class="muted" style="font-size: 14px">No categories of your own yet.</span>';
+    aiSel = rc.provider;
+    renderReader();
     $('pinState').textContent = db.pin ? 'The app asks for your PIN when you open it.' : 'Lock the app with a 4-digit PIN so others can\'t see your spending.';
     $('pinSet').textContent = db.pin ? 'Change PIN' : 'Set a PIN';
     $('pinRemove').classList.toggle('hidden', !db.pin);
@@ -3654,6 +4021,8 @@
   });
   function wipe() {
     localStorage.removeItem(STORE);
+    localStorage.removeItem(READER);
+    rc = loadReader();
     db = load(); curTrip = null; applyTheme(); renderAll(); welcome();
   }
   holdToConfirm($('wipeBtn'), wipe, 1800);

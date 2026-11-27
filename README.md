@@ -25,13 +25,16 @@ A small offline app for recording what I spend each day against a daily budget. 
 - **Lend & borrow:** borrowed money goes into a wallet and comes out when repaid (lending is the reverse); a Pay back sheet records part or full repayments (quick All/Half amounts, choice of wallet, payment history you can correct); paying back borrowed money is added to that day's expenses (switchable)
 - **Everything stays in sync:** every change redraws every screen, trip pay-backs move real money, removing a wallet moves its balance, and you're warned when a wallet goes below zero
 - **Search** across all expenses, trips and bills
-- **Your own categories** with any emoji
+- **Your own categories** with a Lucide icon of your choice
 - **PIN lock:** asks for a 4-digit PIN on open and after 30 seconds away
 - **Wallets & income:** Cash, bKash, Bank… with live balances; record money in, move money between wallets, correct a balance
 - **Regular money in:** e.g. pocket money every 2 days — added to your wallet automatically on the day it's due, and can set your daily budget (amount ÷ days); tap one to edit its name, amount, interval, next date (± 1 day, today, tomorrow) or the date the last one arrived
 - **Funds:** regular money for one thing only (e.g. refuel money every 10 days → Fuel fund); spending in that category comes out of the fund, not the daily budget
 - **Monthly category limits** with warnings on the Today screen
 - **Charts:** last 30 days (with the budget line) and last 12 months
+- **Scan to add:** take or pick photos of receipts, bKash/Nagad screens or handwritten notes; the amount, date, note and category are filled in for you to check before adding (several photos at once, duplicates flagged, money in goes to your wallet). Choose who reads them in Settings → Photo reader:
+  - **On this phone** (default): free, no account, works offline, nothing leaves the phone; one amount per photo
+  - **Claude**, **ChatGPT** or **Gemini** with your own API key: more accurate, several transactions per photo, Bangla too. The key stays on the phone and is never in backups
 - **Type to add:** "tea 20" or "uber 250" — the category is guessed from past entries and keywords
 - **Mood:** rate each day, and an insight shows whether you spend more on good or bad days
 - **Achievements:** 18 badges for streaks, saving, trips, bills and more
@@ -52,9 +55,21 @@ A small offline app for recording what I spend each day against a daily budget. 
 
 All icons are [Lucide](https://lucide.dev) (v1.70.0, ISC License, Copyright (c) Lucide Icons and Contributors), bundled inside `index.html` so the app works offline. The app never uses emojis.
 
+## Photo reader
+
+`reader.js` does the reading; the app only picks a reader and shows the results.
+
+- On this phone: [Tesseract.js](https://github.com/naptha/tesseract.js) 7.0.0 (Apache-2.0) with English and Bangla data, in `vendor/tesseract/`. It downloads (about 8 MB) the first time someone scans, then works offline.
+- Claude: the official [Anthropic SDK](https://github.com/anthropics/anthropic-sdk-typescript) 1.8.0 (Apache-2.0) bundled as `vendor/anthropic-sdk-1.8.0.js`, model `claude-opus-5-5` with Anthropic's server-side fallback model if it declines.
+- ChatGPT: OpenAI Responses API, default model `gpt-6-luna`.
+- Gemini: Google `generateContent`, default model `gemini-3.5-flash-lite`.
+
+The model can be changed in Settings. No key is ever stored in this repository.
+
 ## Files
 
 - `index.html` — the whole app (HTML, CSS, JS)
+- `reader.js` — the photo reader, `vendor/` — the libraries it loads
 - `sw.js` — service worker that caches the app for offline use
 - `manifest.webmanifest`, `icons/` — home-screen name and icons
 
