@@ -698,6 +698,13 @@
   .recrow[data-recid] { cursor: pointer; }
   #rsShift { margin-bottom: 6px; }
   #rsShift .chip { padding: 7px 12px; font-size: 13px; }
+  .settled-head { font-size: 13px; font-weight: 600; color: var(--muted); margin: 14px 2px 2px; }
+  .prow .x { color: var(--muted); font-size: 18px; line-height: 1; padding: 0 2px 0 6px; vertical-align: -1px; }
+  .itemrow { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .itemrow > span:first-child { flex: 1; min-width: 0; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .itemrow .cur { font-size: 16px; font-weight: 700; color: var(--accent); }
+  .itemrow .field { flex: 0 0 120px; min-height: 44px; padding: 10px 14px; }
+  #tripSplitMode { margin: 4px 0 12px; }
 </style>
 </head>
 <body>
@@ -901,8 +908,19 @@
         <div id="tripWho" class="hidden">
           <span class="formlabel">Who paid?</span>
           <div class="chips" id="tripPaid"></div>
-          <span class="formlabel">Shared between</span>
-          <div class="chips" id="tripSplitChips"></div>
+          <div class="seg" id="tripSplitMode">
+            <button data-mode="equal" class="on">Split equally</button>
+            <button data-mode="items">By what each had</button>
+          </div>
+          <div id="tripEqualWrap">
+            <span class="formlabel">Shared between</span>
+            <div class="chips" id="tripSplitChips"></div>
+          </div>
+          <div id="tripItemsWrap" class="hidden">
+            <span class="formlabel">What each person had</span>
+            <div id="tripItemRows"></div>
+            <div class="hint" id="tripItemHint"></div>
+          </div>
         </div>
         <button class="primary wide" id="tripAdd">Add to trip</button>
         <p class="note end">Trip spending is kept separate from your daily budget.</p>
@@ -1343,6 +1361,27 @@
     <div class="btnrow">
       <button class="danger" id="rsStop">Hold to stop</button>
       <button class="primary" id="rsSave">Save</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal hidden" id="setSheet">
+  <div class="sheet">
+    <h3 id="ssTitle">Settle up</h3>
+    <p id="ssSub"></p>
+    <div class="amountrow">
+      <span class="cur" data-cur></span>
+      <input id="ssAmt" type="text" inputmode="decimal" placeholder="0" autocomplete="off" aria-label="Amount paid">
+    </div>
+    <div class="hint" id="ssHint"></div>
+    <div class="chips" id="ssQuick"></div>
+    <div id="ssWalletWrap" class="hidden">
+      <span class="formlabel" id="ssWalletHint">Paid from</span>
+      <div class="chips" id="ssWallets"></div>
+    </div>
+    <div class="btnrow">
+      <button class="secondary" id="ssClose">Cancel</button>
+      <button class="primary" id="ssSave">Save payment</button>
     </div>
   </div>
 </div>
@@ -2011,7 +2050,10 @@
   // "You" plus everyone named on the trip (and anyone who paid, if later removed from it).
   function tripPeople(tr) {
     const people = ['You', ...tr.people];
-    for (const e of tripEntries(tr.id)) if (e.paidBy && !people.includes(e.paidBy)) people.push(e.paidBy);
+    for (const e of tripEntries(tr.id)) {
+      if (e.paidBy && !people.includes(e.paidBy)) people.push(e.paidBy);
+      for (const q of Object.keys(e.shares || {})) if (!people.includes(q)) people.push(q);
+    }
     return people;
   }
   function tripInfo(tr) {
@@ -2031,6 +2073,10 @@
     const bal = Object.fromEntries(people.map(p => [p, { paid: 0, share: 0 }]));
     for (const e of tripEntries(tr.id)) {
       bal[e.paidBy || 'You'].paid += e.amount;
+      if (e.shares) {
+        for (const [q, v] of Object.entries(e.shares)) if (bal[q]) bal[q].share += v;
+        continue;
+      }
       const among = (e.split || []).filter(p => bal[p]);
       const group = among.length ? among : people;
       for (const p of group) bal[p].share += e.amount / group.length;
@@ -2090,6 +2136,8 @@
     tripCat = 'food';
     tripPaidBy = 'You';
     tripSplit = new Set(tripPeople(tr));
+    tripMode = 'equal';
+    tripItems = {};
     $('tripAmt').value = '';
     $('tripNote').value = '';
     const t = todayKey();
@@ -2127,6 +2175,12 @@
         `<button class="chip${p === tripPaidBy ? ' on' : ''}" data-paid="${esc(p)}">${esc(p)}</button>`).join('');
       $('tripSplitChips').innerHTML = people.map(p =>
         `<button class="chip${tripSplit.has(p) ? ' on' : ''}" data-split="${esc(p)}">${esc(p)}</button>`).join('');
+      $('tripSplitMode').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.mode === tripMode));
+      $('tripEqualWrap').classList.toggle('hidden', tripMode !== 'equal');
+      $('tripItemsWrap').classList.toggle('hidden', tripMode !== 'items');
+      $('tripItemRows').innerHTML = people.map(p =>
+        `<label class="itemrow"><span>${esc(p)}</span><span class="cur" data-cur></span><input class="field num" data-item="${esc(p)}" type="text" inputmode="decimal" placeholder="0" value="${tripItems[p] || ''}" autocomplete="off"></label>`).join('');
+      renderItemHint();
     }
 
     const es = tripEntries(tr.id);
@@ -2137,10 +2191,11 @@
       $('tripSettle').innerHTML = people.map(p =>
         `<div class="prow"><span>${name(p)}</span><span class="muted num">paid ${fmt(bal[p].paid)} · share ${fmt(bal[p].share)}</span></div>`).join('')
         + '<div class="settle">' + (pays.length ? pays.map((x, i) =>
-          `<div class="payline"><span>➡️ <b>${name(x.from)}</b> ${x.from === 'You' ? 'pay' : 'pays'} <b>${x.to === 'You' ? 'you' : esc(x.to)}</b> <b class="num">${fmt(x.amt)}</b></span><button class="go" data-settle="${i}">Settled</button></div>`).join('')
+          `<div class="payline"><span>➡️ <b>${name(x.from)}</b> ${x.from === 'You' ? 'pay' : 'pays'} <b>${x.to === 'You' ? 'you' : esc(x.to)}</b> <b class="num">${fmt(x.amt)}</b></span><button class="go" data-settle="${i}">${x.from === 'You' ? 'Pay back' : x.to === 'You' ? 'Got paid' : 'Settle'}</button></div>`).join('')
           : '<div>✅ Everyone is even.</div>') + '</div>'
-        + (tr.settlements || []).map(s =>
-          `<div class="prow muted"><span>✓ ${name(s.from)} paid ${s.to === 'You' ? 'you' : esc(s.to)} · ${short(s.date)}</span><span class="num">${fmt(s.amount)}</span></div>`).join('');
+        + ((tr.settlements || []).length ? '<div class="settled-head">Paid back so far</div>' : '')
+        + (tr.settlements || []).map((s, i) =>
+          `<div class="prow muted"><span>✓ ${name(s.from)} paid ${s.to === 'You' ? 'you' : esc(s.to)} · ${short(s.date)}</span><span class="num">${fmt(s.amount)} <button class="x" data-unsettle="${i}" aria-label="Remove this payment">×</button></span></div>`).join('');
       lastPays = pays;
     }
     $('tripCatBreak').innerHTML = catBreakHtml(es);
@@ -2150,7 +2205,8 @@
       let who = '';
       if (multi) {
         who = ` · ${e.paidBy && e.paidBy !== 'You' ? esc(e.paidBy) + ' paid' : 'You paid'}`;
-        if (e.split && e.split.length < people.length) who += ` · split ${e.split.length} ways`;
+        if (e.shares) who += ' · ' + Object.entries(e.shares).map(([q, v]) => `${q === 'You' ? 'you' : esc(q)} ${fmt(v)}`).join(', ');
+        else if (e.split && e.split.length < people.length) who += ` · split ${e.split.length} ways`;
       }
       return `<li data-te="${e.id}"><div class="emoji">${c.emoji}</div>
         <div class="info"><div class="title">${esc(e.note || c.name)}</div>
@@ -2160,20 +2216,84 @@
     document.querySelectorAll('[data-cur]').forEach(el => el.textContent = db.currency);
   }
 
-  let lastPays = [];
+  // Settle-up payments can be partial: record any amount, see what's left, remove mistakes.
+  let lastPays = [], setPay = null, ssW = null;
   $('tripSettle').addEventListener('click', e => {
-    const b = e.target.closest('[data-settle]');
     const tr = tripById(curTrip);
-    const x = b && tr && lastPays[+b.dataset.settle];
+    if (!tr) return;
+    const un = e.target.closest('[data-unsettle]');
+    if (un) {
+      if (!confirm('Remove this payment? What is owed goes back up, and any wallet change is undone.')) return;
+      tr.settlements.splice(+un.dataset.unsettle, 1);
+      save();
+      return;
+    }
+    const b = e.target.closest('[data-settle]');
+    const x = b && lastPays[+b.dataset.settle];
+    if (x) openSettle(x);
+  });
+  function openSettle(x) {
+    setPay = x;
+    ssW = defWallet();
+    $('ssAmt').value = '';
+    const who = p => p === 'You' ? 'you' : p;
+    $('ssTitle').textContent = x.from === 'You' ? `Pay ${x.to} back` : x.to === 'You' ? `${x.from} pays you back` : `${x.from} pays ${x.to}`;
+    $('ssSub').textContent = `${fmt(x.amt)} still owed by ${who(x.from)} to ${who(x.to)}. Record all of it or just part.`;
+    renderSettle();
+    $('setSheet').classList.remove('hidden');
+  }
+  function closeSettle() { $('setSheet').classList.add('hidden'); setPay = null; }
+  function renderSettle() {
+    const x = setPay;
     if (!x) return;
-    const s = { from: x.from, to: x.to, amount: Math.round(x.amt * 100) / 100, date: todayKey(), t: Date.now(), wallet: defWallet() };
+    const owed = Math.round(x.amt * 100) / 100;
+    const typed = parseAmt($('ssAmt').value);
+    const half = Math.round(owed / 2 * 100) / 100;
+    const quick = [[owed, `All · ${fmt(owed)}`]];
+    if (owed >= 2) quick.push([half, `Half · ${fmt(half)}`]);
+    for (const q of [100, 500, 1000]) if (q < owed && q !== half && quick.length < 4) quick.push([q, fmt(q)]);
+    $('ssQuick').innerHTML = quick.map(([v, label]) => `<button class="chip${typed === v ? ' on' : ''}" data-sv="${v}">${label}</button>`).join('');
+    $('ssHint').textContent = !typed ? 'Type how much, or tap an amount below.'
+      : typed > owed + .004 ? `That's more than the ${fmt(owed)} owed. Only ${fmt(owed)} will be recorded.`
+      : typed >= owed - .004 ? 'This settles it completely. 🎉'
+      : `${fmt(owed - typed)} will still be owed after this.`;
+    // Only money that moves to or from you touches one of your wallets.
+    const mine = x.from === 'You' || x.to === 'You';
+    $('ssWalletWrap').classList.toggle('hidden', !mine || db.wallets.length < 2);
+    $('ssWalletHint').textContent = x.to === 'You' ? 'Put into' : 'Paid from';
+    $('ssWallets').innerHTML = walletChipsHtml(ssW, 'data-ssw');
+    document.querySelectorAll('[data-cur]').forEach(el => el.textContent = db.currency);
+  }
+  $('ssAmt').addEventListener('input', renderSettle);
+  $('ssAmt').addEventListener('keydown', e => { if (e.key === 'Enter') $('ssSave').click(); });
+  $('ssQuick').addEventListener('click', e => {
+    const b = e.target.closest('[data-sv]');
+    if (b) { $('ssAmt').value = b.dataset.sv; renderSettle(); }
+  });
+  $('ssWallets').addEventListener('click', e => {
+    const b = e.target.closest('[data-ssw]');
+    if (b) { ssW = b.dataset.ssw; renderSettle(); }
+  });
+  $('ssSave').addEventListener('click', () => {
+    const x = setPay, tr = tripById(curTrip);
+    if (!x || !tr) return;
+    const typed = parseAmt($('ssAmt').value);
+    if (!typed) { $('ssAmt').focus(); toast('Enter how much was paid'); return; }
+    const owed = Math.round(x.amt * 100) / 100;
+    const amount = Math.min(owed, typed);
+    const s = { from: x.from, to: x.to, amount, date: todayKey(), t: Date.now(), wallet: walletById(ssW) ? ssW : defWallet() };
     tr.settlements = tr.settlements || [];
     tr.settlements.push(s);
+    $('ssAmt').blur();
+    closeSettle();
     save();
     const w = walletById(s.wallet);
-    const move = s.to === 'You' ? ` · +${fmt(s.amount)} into ${w.name}` : s.from === 'You' ? ` · −${fmt(s.amount)} from ${w.name}${lowNote(w.id)}` : '';
-    toast(`Settled${move}`, () => { tr.settlements = tr.settlements.filter(y => y !== s); save(); });
+    const left = Math.round((owed - amount) * 100) / 100;
+    const move = s.to === 'You' ? ` · +${fmt(amount)} into ${w.name}` : s.from === 'You' ? ` · −${fmt(amount)} from ${w.name}${lowNote(w.id)}` : '';
+    toast((left > .004 ? `${fmt(left)} still owed` : 'Settled 🎉') + move, () => { tr.settlements = tr.settlements.filter(y => y !== s); save(); });
   });
+  $('ssClose').addEventListener('click', closeSettle);
+  $('setSheet').addEventListener('click', e => { if (e.target.id === 'setSheet') closeSettle(); });
   $('tripCatChips').addEventListener('click', e => {
     const b = e.target.closest('[data-tcat]');
     if (b) { tripCat = b.dataset.tcat; renderTrips(); }
@@ -2189,20 +2309,62 @@
     if (tripSplit.has(p)) tripSplit.delete(p); else tripSplit.add(p);
     renderTrips();
   });
+  // Split a bill by what each person had (restaurant style). Anything on top of the items
+  // (VAT, tip, delivery) or a discount is shared in proportion to what each person had.
+  let tripMode = 'equal', tripItems = {};
+  function itemShares(bill) {
+    const items = Object.entries(tripItems).map(([q, v]) => [q, parseAmt(v)]).filter(([, v]) => v > 0);
+    const sum = items.reduce((s, [, v]) => s + v, 0);
+    if (!sum) return { sum: 0, total: 0, shares: null };
+    const total = bill || sum;
+    const shares = {};
+    let given = 0;
+    items.forEach(([q, v], i) => {
+      const s = i === items.length - 1 ? Math.round((total - given) * 100) / 100 : Math.round(v / sum * total * 100) / 100;
+      shares[q] = s; given += s;
+    });
+    return { sum, total, shares };
+  }
+  function renderItemHint() {
+    const bill = parseAmt($('tripAmt').value);
+    const { sum, total, shares } = itemShares(bill);
+    const list = shares ? Object.entries(shares).map(([q, v]) => `${q === 'You' ? 'You' : q} ${fmt(v)}`).join(' · ') : '';
+    $('tripItemHint').textContent = !sum ? 'Type what each person had. Leave it empty for anyone who had nothing.'
+      : !bill ? `Items add up to ${fmt(sum)}, so that's the bill. ${list}`
+      : Math.abs(bill - sum) < .01 ? list
+      : bill > sum ? `${fmt(bill - sum)} extra (VAT, tip…) is shared by what each had: ${list}`
+      : `${fmt(sum - bill)} discount is shared by what each had: ${list}`;
+  }
+  $('tripSplitMode').addEventListener('click', e => {
+    const b = e.target.closest('[data-mode]');
+    if (b) { tripMode = b.dataset.mode; renderTrips(); }
+  });
+  $('tripItemRows').addEventListener('input', e => {
+    const i = e.target.closest('[data-item]');
+    if (i) { tripItems[i.dataset.item] = i.value; renderItemHint(); }
+  });
+  $('tripAmt').addEventListener('input', () => { if (tripMode === 'items') renderItemHint(); });
+
   $('tripAdd').addEventListener('click', () => {
     const tr = tripById(curTrip);
     if (!tr) return;
-    const amount = parseAmt($('tripAmt').value);
-    if (!amount) { $('tripAmt').focus(); toast('Enter an amount first'); return; }
     const people = tripPeople(tr);
+    const byItem = people.length > 1 && tripMode === 'items';
+    const split = byItem ? itemShares(parseAmt($('tripAmt').value)) : null;
+    if (byItem && !split.shares) { toast('Enter what each person had'); return; }
+    const amount = byItem ? split.total : parseAmt($('tripAmt').value);
+    if (!amount) { $('tripAmt').focus(); toast('Enter an amount first'); return; }
     const date = $('tripDate').value || todayKey();
     const e = { id: uid(), date, amount, cat: tripCat, note: $('tripNote').value.trim(),
                 t: date === todayKey() ? Date.now() : timeOn(date), trip: tr.id };
-    if (people.length > 1) {
-      const split = people.filter(p => tripSplit.has(p));
-      if (!split.length) { toast('Pick who shares this cost'); return; }
+    if (byItem) {
       e.paidBy = tripPaidBy;
-      if (split.length < people.length) e.split = split;
+      e.shares = split.shares;
+    } else if (people.length > 1) {
+      const among = people.filter(p => tripSplit.has(p));
+      if (!among.length) { toast('Pick who shares this cost'); return; }
+      e.paidBy = tripPaidBy;
+      if (among.length < people.length) e.split = among;
     }
     // Only money you paid yourself leaves one of your wallets.
     if ((e.paidBy || 'You') === 'You') e.wallet = defWallet();
@@ -2210,6 +2372,7 @@
     save();
     $('tripAmt').value = ''; $('tripNote').value = '';
     $('tripAmt').blur(); $('tripNote').blur();
+    tripItems = {};
     renderTrips();
     toast(`Added ${fmt(amount)} to ${tr.name}${e.wallet ? lowNote(e.wallet) : ''}`);
   });

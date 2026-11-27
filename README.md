@@ -20,7 +20,7 @@ A small offline app for recording what I spend each day against a daily budget. 
 - **Calendar:** each day colored by spent nothing / under / close / over
 - **Insights:** month-end forecast, small habits projected over a year, biggest expense, the weekday you spend most
 - Weekly reminder to save a backup
-- **Trips:** one total budget per trip with dates, a per-day allowance for the days left, and its own categories (Stay, Tickets…). Add travel companions to record who paid and who shares each cost; the app works out who owes who with the fewest payments. Trip spending is kept out of the daily budget.
+- **Trips:** one total budget per trip with dates, a per-day allowance for the days left, and its own categories (Stay, Tickets…). Add travel companions to record who paid and who shares each cost (equally, or by what each person had, with VAT/tip shared in proportion); the app works out who owes who with the fewest payments, and pay-backs can be recorded in parts. Trip spending is kept out of the daily budget.
 - **Bills:** monthly bills with a due day; reminders on the Today screen 3 days before, one tap to mark paid. Kept out of the daily budget.
 - **Lend & borrow:** borrowed money goes into a wallet and comes out when repaid (lending is the reverse); a Pay back sheet records part or full repayments (quick All/Half amounts, choice of wallet, payment history you can correct); paying back borrowed money is added to that day's expenses (switchable)
 - **Everything stays in sync:** every change redraws every screen, trip pay-backs move real money, removing a wallet moves its balance, and you're warned when a wallet goes below zero
