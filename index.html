@@ -705,9 +705,126 @@
   .itemrow .cur { font-size: 16px; font-weight: 700; color: var(--accent); }
   .itemrow .field { flex: 0 0 120px; min-height: 44px; padding: 10px 14px; }
   #tripSplitMode { margin: 4px 0 12px; }
+  /* Lucide icons */
+  .i { width: 1.15em; height: 1.15em; flex: none; display: inline-block; vertical-align: -.2em;
+       fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .list .emoji { color: var(--accent2); }
+  .list .emoji .i { width: 20px; height: 20px; }
+  .tile .ti { color: var(--accent2); }
+  .tile .ti .i { width: 24px; height: 24px; }
+  .catrow > span:first-child { color: var(--accent2); display: grid; place-items: center; }
+  .chip .i { width: 16px; height: 16px; vertical-align: -3px; }
+  .iconpick .chip { padding: 9px 11px; }
+  .iconpick .chip .i { width: 19px; height: 19px; vertical-align: -4px; }
+  .moods button { display: grid; place-items: center; color: var(--muted); }
+  .moods button .i { width: 28px; height: 28px; stroke-width: 1.8; }
+  .moods button.on { color: var(--accent2); }
+  .i.mood { color: var(--accent2); }
+  .bdg .e { color: var(--accent2); }
+  .bdg .e .i { width: 30px; height: 30px; stroke-width: 1.8; }
+  .lockicon { color: var(--accent); }
+  .lockicon .i { width: 40px; height: 40px; }
+  .keypad .del .i { width: 26px; height: 26px; }
+  .nav .arrow .i, .daylist .chev .i { width: 22px; height: 22px; }
+  .banner .go .i { width: 16px; height: 16px; }
+  .insights li > span:first-child { color: var(--accent2); }
+  .insights li > span:first-child .i { width: 18px; height: 18px; vertical-align: -3px; }
+  .magic button .i { width: 20px; height: 20px; stroke-width: 2.4; }
+  .searchwrap { position: relative; margin-bottom: 4px; }
+  .searchwrap > .i { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; color: var(--muted); pointer-events: none; }
+  .searchwrap .field { padding-left: 44px; }
+  .summary .smart .i, .jar-top .i { color: inherit; }
 </style>
 </head>
 <body>
+<!-- Lucide icons v1.70.0 (https://lucide.dev), ISC License, Copyright (c) Lucide Icons and Contributors -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="i-alarm-clock" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8" /> <path d="M12 9v4l2 2" /> <path d="M5 3 2 6" /> <path d="m22 6-3-3" /> <path d="M6.38 18.7 4 21" /> <path d="M17.64 18.67 20 21" /></symbol>
+<symbol id="i-annoyed" viewBox="0 0 24 24"><path d="M14 10h2" /> <path d="M8 10h2" /> <path d="M8 16h8" /> <circle cx="12" cy="12" r="10" /></symbol>
+<symbol id="i-archive" viewBox="0 0 24 24"><rect width="20" height="5" x="2" y="3" rx="1" /> <path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8" /> <path d="M10 12h4" /></symbol>
+<symbol id="i-arrow-down-left" viewBox="0 0 24 24"><path d="M17 7 7 17" /> <path d="M17 17H7V7" /></symbol>
+<symbol id="i-arrow-left-right" viewBox="0 0 24 24"><path d="M8 3 4 7l4 4" /> <path d="M4 7h16" /> <path d="m16 21 4-4-4-4" /> <path d="M20 17H4" /></symbol>
+<symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></symbol>
+<symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></symbol>
+<symbol id="i-baby" viewBox="0 0 24 24"><path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5" /> <path d="M15 12h.01" /> <path d="M19.38 6.813A9 9 0 0 1 20.8 10.2a2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1" /> <path d="M9 12h.01" /></symbol>
+<symbol id="i-banknote" viewBox="0 0 24 24"><rect width="20" height="12" x="2" y="6" rx="2" /> <circle cx="12" cy="12" r="2" /> <path d="M6 12h.01M18 12h.01" /></symbol>
+<symbol id="i-bed-double" viewBox="0 0 24 24"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8" /> <path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4" /> <path d="M12 4v6" /> <path d="M2 18h20" /></symbol>
+<symbol id="i-bike" viewBox="0 0 24 24"><circle cx="18.5" cy="17.5" r="3.5" /> <circle cx="5.5" cy="17.5" r="3.5" /> <circle cx="15" cy="5" r="1" /> <path d="M12 17.5V14l-3-3 4-3 2 3h2" /></symbol>
+<symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /></symbol>
+<symbol id="i-briefcase" viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /> <rect width="20" height="14" x="2" y="6" rx="2" /></symbol>
+<symbol id="i-bus" viewBox="0 0 24 24"><path d="M8 6v6" /> <path d="M15 6v6" /> <path d="M2 12h19.6" /> <path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3" /> <circle cx="7" cy="18" r="2" /> <path d="M9 18h5" /> <circle cx="16" cy="18" r="2" /></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /></symbol>
+<symbol id="i-car" viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2" /> <circle cx="7" cy="17" r="2" /> <path d="M9 17h6" /> <circle cx="17" cy="17" r="2" /></symbol>
+<symbol id="i-chart-column" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16" /> <path d="M18 17V9" /> <path d="M13 17V5" /> <path d="M8 17v-3" /></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+<symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></symbol>
+<symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol>
+<symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="m16 9-5.5 5.5L8 12" /></symbol>
+<symbol id="i-coffee" viewBox="0 0 24 24"><path d="M10 2v2" /> <path d="M14 2v2" /> <path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1" /> <path d="M6 2v2" /></symbol>
+<symbol id="i-coins" viewBox="0 0 24 24"><path d="M13.744 17.736a6 6 0 1 1-7.48-7.48" /> <path d="M15 6h1v4" /> <path d="m6.134 14.768.866-.5 2 3.464" /> <circle cx="16" cy="8" r="6" /></symbol>
+<symbol id="i-credit-card" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2" /> <line x1="2" x2="22" y1="10" y2="10" /> <path d="M6 14h2" /></symbol>
+<symbol id="i-delete" viewBox="0 0 24 24"><path d="M10 5a2 2 0 0 0-1.344.519l-6.328 5.74a1 1 0 0 0 0 1.481l6.328 5.741A2 2 0 0 0 10 19h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z" /> <path d="m12 9 6 6" /> <path d="m18 9-6 6" /></symbol>
+<symbol id="i-dumbbell" viewBox="0 0 24 24"><path d="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z" /> <path d="m2.5 21.5 1.4-1.4" /> <path d="m20.1 3.9 1.4-1.4" /> <path d="M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z" /> <path d="m9.6 14.4 4.8-4.8" /></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528" /></symbol>
+<symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4" /></symbol>
+<symbol id="i-frown" viewBox="0 0 24 24"><path d="M15 10V9" /> <path d="M9 10V9" /> <path d="M9 16a5 5 0 016 0" /> <circle cx="12" cy="12" r="10" /></symbol>
+<symbol id="i-fuel" viewBox="0 0 24 24"><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 4 0v-6.998a2 2 0 0 0-.59-1.42L18 5" /> <path d="M14 21V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v16" /> <path d="M2 21h13" /> <path d="M3 9h11" /></symbol>
+<symbol id="i-gamepad-2" viewBox="0 0 24 24"><line x1="6" x2="10" y1="11" y2="11" /> <line x1="8" x2="8" y1="9" y2="13" /> <line x1="15" x2="15.01" y1="12" y2="12" /> <line x1="18" x2="18.01" y1="10" y2="10" /> <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z" /></symbol>
+<symbol id="i-gem" viewBox="0 0 24 24"><path d="M10.5 3 8 9l4 13 4-13-2.5-6" /> <path d="M17 3a2 2 0 0 1 1.6.8l3 4a2 2 0 0 1 .013 2.382l-7.99 10.986a2 2 0 0 1-3.247 0l-7.99-10.986A2 2 0 0 1 2.4 7.8l2.998-3.997A2 2 0 0 1 7 3z" /> <path d="M2 9h20" /></symbol>
+<symbol id="i-gift" viewBox="0 0 24 24"><path d="M12 7v14" /> <path d="M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8" /> <path d="M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5" /> <rect x="3" y="7" width="18" height="4" rx="1" /></symbol>
+<symbol id="i-graduation-cap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /> <path d="M22 10v6" /> <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></symbol>
+<symbol id="i-hand-coins" viewBox="0 0 24 24"><path d="M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17" /> <path d="m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9" /> <path d="m2 16 6 6" /> <circle cx="16" cy="9" r="2.9" /> <circle cx="6" cy="5" r="3" /></symbol>
+<symbol id="i-handshake" viewBox="0 0 24 24"><path d="m11 17 2 2a1 1 0 1 0 3-3" /> <path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4" /> <path d="m21 3 1 11h-2" /> <path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3" /> <path d="M3 4h8" /></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /></symbol>
+<symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M5 22h14" /> <path d="M5 2h14" /> <path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22" /> <path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2" /></symbol>
+<symbol id="i-house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol>
+<symbol id="i-landmark" viewBox="0 0 24 24"><path d="M10 18v-7" /> <path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z" /> <path d="M14 18v-7" /> <path d="M18 18v-7" /> <path d="M3 22h18" /> <path d="M6 18v-7" /></symbol>
+<symbol id="i-laugh" viewBox="0 0 24 24"><path d="M15 10V9" /> <path d="M7.084 14.302a5.12 5.12 0 009.833 0 .24.24 0 00-.235-.302H7.32a.24.24 0 00-.235.302" /> <path d="M9 10V9" /> <circle cx="12" cy="12" r="10" /></symbol>
+<symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20a10 10 0 0010-10 25.9 25.9 0 00-1.04-7.281 1 1 0 00-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0011 20" /> <path d="M2 21a5 5 0 012.911-4.544C7.613 15.212 8.351 15.24 11 13" /></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /></symbol>
+<symbol id="i-meh" viewBox="0 0 24 24"><path d="M15 10V9" /> <path d="M8 16h8" /> <path d="M9 10V9" /> <circle cx="12" cy="12" r="10" /></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></symbol>
+<symbol id="i-music" viewBox="0 0 24 24"><path d="M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19" /> <circle cx="18" cy="16" r="3" /> <circle cx="6" cy="19" r="3" /></symbol>
+<symbol id="i-notebook" viewBox="0 0 24 24"><path d="M2 6h4" /> <path d="M2 10h4" /> <path d="M2 14h4" /> <path d="M2 18h4" /> <rect width="16" height="20" x="4" y="2" rx="2" /> <path d="M16 2v20" /></symbol>
+<symbol id="i-package" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /> <path d="M12 22V12" /> <polyline points="3.29 7 12 12 20.71 7" /> <path d="m7.5 4.27 9 5.15" /></symbol>
+<symbol id="i-party-popper" viewBox="0 0 24 24"><path d="M5.8 11.3 2 22l10.7-3.79" /> <path d="M4 3h.01" /> <path d="M22 8h.01" /> <path d="M15 2h.01" /> <path d="M22 20h.01" /> <path d="m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10" /> <path d="m22 13-.82-.33c-.86-.34-1.82.2-1.98 1.11c-.11.7-.72 1.22-1.43 1.22H17" /> <path d="m11 2 .33.82c.34.86-.2 1.82-1.11 1.98C9.52 4.9 9 5.52 9 6.23V7" /> <path d="M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z" /></symbol>
+<symbol id="i-paw-print" viewBox="0 0 24 24"><circle cx="11" cy="4" r="2" /> <circle cx="18" cy="8" r="2" /> <circle cx="20" cy="16" r="2" /> <path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z" /></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol>
+<symbol id="i-piggy-bank" viewBox="0 0 24 24"><path d="M11 17h3v2a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-3a3.16 3.16 0 0 0 2-2h1a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1h-1a5 5 0 0 0-2-4V3a4 4 0 0 0-3.2 1.6l-.3.4H11a6 6 0 0 0-6 6v1a5 5 0 0 0 2 4v3a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1z" /> <path d="M16 10h.01" /> <path d="M2 8v1a2 2 0 0 0 2 2h1" /></symbol>
+<symbol id="i-pill" viewBox="0 0 24 24"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z" /> <path d="m8.5 8.5 7 7" /></symbol>
+<symbol id="i-plane" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" /></symbol>
+<symbol id="i-rainbow" viewBox="0 0 24 24"><path d="M22 17a10 10 0 0 0-20 0" /> <path d="M6 17a6 6 0 0 1 12 0" /> <path d="M10 17a2 2 0 0 1 4 0" /></symbol>
+<symbol id="i-receipt" viewBox="0 0 24 24"><path d="M12 17V7" /> <path d="M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8" /> <path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z" /></symbol>
+<symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4" /> <path d="M3 11v-1a4 4 0 0 1 4-4h14" /> <path d="m7 22-4-4 4-4" /> <path d="M21 13v1a4 4 0 0 1-4 4H3" /></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" /> <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" /> <path d="M7 3v4a1 1 0 0 0 1 1h7" /></symbol>
+<symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3" /> <path d="M8.12 8.12 12 12" /> <path d="M20 4 8.12 15.88" /> <circle cx="6" cy="18" r="3" /> <path d="M14.8 14.8 20 20" /></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /> <circle cx="12" cy="12" r="3" /></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><path d="M12 2v13" /> <path d="m16 6-4-4-4 4" /> <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" /></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /></symbol>
+<symbol id="i-shirt" viewBox="0 0 24 24"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z" /></symbol>
+<symbol id="i-shopping-bag" viewBox="0 0 24 24"><path d="M16 10a4 4 0 0 1-8 0" /> <path d="M3.103 6.034h17.794" /> <path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z" /></symbol>
+<symbol id="i-shopping-cart" viewBox="0 0 24 24"><path d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18" /> <path d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25" /> <circle cx="18" cy="20" r="2" /> <circle cx="8" cy="20" r="2" /></symbol>
+<symbol id="i-smartphone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" ry="2" /> <path d="M12 18h.01" /></symbol>
+<symbol id="i-smile" viewBox="0 0 24 24"><path d="M15 10V9" /> <path d="M16.472 15a6 6 0 01-8.943 0" /> <path d="M9 10V9" /> <circle cx="12" cy="12" r="10" /></symbol>
+<symbol id="i-snowflake" viewBox="0 0 24 24"><path d="m10 20-1.25-2.5L6 18" /> <path d="M10 4 8.75 6.5 6 6" /> <path d="m14 20 1.25-2.5L18 18" /> <path d="m14 4 1.25 2.5L18 6" /> <path d="m17 21-3-6h-4" /> <path d="m17 3-3 6 1.5 3" /> <path d="M2 12h6.5L10 9" /> <path d="m20 10-1.5 2 1.5 2" /> <path d="M22 12h-6.5L14 15" /> <path d="m4 10 1.5 2L4 14" /> <path d="m7 21 3-6-1.5-3" /> <path d="m7 3 3 6h4" /></symbol>
+<symbol id="i-sprout" viewBox="0 0 24 24"><path d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3" /> <path d="M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4" /> <path d="M5 21h14" /></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /></symbol>
+<symbol id="i-sunrise" viewBox="0 0 24 24"><path d="M12 2v8" /> <path d="m4.93 10.93 1.41 1.41" /> <path d="M2 18h2" /> <path d="M20 18h2" /> <path d="m19.07 10.93-1.41 1.41" /> <path d="M22 22H2" /> <path d="m8 6 4-4 4 4" /> <path d="M16 18a4 4 0 0 0-8 0" /></symbol>
+<symbol id="i-sunset" viewBox="0 0 24 24"><path d="M12 10V2" /> <path d="m4.93 10.93 1.41 1.41" /> <path d="M2 18h2" /> <path d="M20 18h2" /> <path d="m19.07 10.93-1.41 1.41" /> <path d="M22 22H2" /> <path d="m16 6-4 4-4-4" /> <path d="M16 18a4 4 0 0 0-8 0" /></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z" /> <circle cx="7.5" cy="7.5" r=".5" fill="currentColor" /></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <circle cx="12" cy="12" r="6" /> <circle cx="12" cy="12" r="2" /></symbol>
+<symbol id="i-ticket" viewBox="0 0 24 24"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" /> <path d="M13 5v2" /> <path d="M13 17v2" /> <path d="M13 11v2" /></symbol>
+<symbol id="i-timer" viewBox="0 0 24 24"><line x1="10" x2="14" y1="2" y2="2" /> <line x1="12" x2="15" y1="14" y2="11" /> <circle cx="12" cy="14" r="8" /></symbol>
+<symbol id="i-trending-up" viewBox="0 0 24 24"><path d="M16 7h6v6" /> <path d="m22 7-8.5 8.5-5-5L2 17" /></symbol>
+<symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /></symbol>
+<symbol id="i-trophy" viewBox="0 0 24 24"><path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2" /> <path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2" /> <path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3" /> <path d="M4 22h16" /> <path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z" /> <path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3" /></symbol>
+<symbol id="i-utensils" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" /> <path d="M7 2v20" /> <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" /></symbol>
+<symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" /> <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" /></symbol>
+<symbol id="i-wifi" viewBox="0 0 24 24"><path d="M12 20h.01" /> <path d="M2 8.82a15 15 0 0 1 20 0" /> <path d="M5 12.859a10 10 0 0 1 14 0" /> <path d="M8.5 16.429a5 5 0 0 1 7 0" /></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+<symbol id="i-zap" viewBox="0 0 24 24"><path d="M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z" /></symbol>
+</svg>
 <div class="splash" id="splash">
   <svg class="slogo" viewBox="0 0 120 120" aria-hidden="true">
     <g class="guides"><line x1="-10" y1="60" x2="130" y2="60"/><line x1="60" y1="-10" x2="60" y2="130"/><circle cx="60" cy="60" r="34"/><line x1="10" y1="10" x2="110" y2="110"/><rect x="18" y="18" width="84" height="84" rx="4"/></g>
@@ -734,7 +851,7 @@
     <div class="col">
       <div class="mock"><span class="mpill"></span><span class="mpill g"></span><span class="mpill g"></span><i class="b"></i><i></i><i class="s"></i></div>
       <div class="mock dark"><div class="mring"></div><i class="b"></i></div>
-      <div class="mock"><div class="mbig">🔥 7</div><i></i><i class="s"></i><i class="b"></i></div>
+      <div class="mock"><div class="mbig"><svg class="i" aria-hidden="true"><use href="#i-flame"/></svg> 7</div><i></i><i class="s"></i><i class="b"></i></div>
     </div>
   </div></div>
   <div class="obtext">
@@ -770,13 +887,13 @@
       </button>
     </div>
     <div class="nav">
-      <button class="arrow" id="dayPrev" aria-label="Previous day">‹</button>
+      <button class="arrow" id="dayPrev" aria-label="Previous day"><svg class="i" aria-hidden="true"><use href="#i-chevron-left"/></svg></button>
       <label class="navlabel">
         <strong id="dayTitle">Today</strong>
         <small id="daySub"></small>
         <input type="date" id="dayPick" aria-label="Pick a date">
       </label>
-      <button class="arrow" id="dayNext" aria-label="Next day">›</button>
+      <button class="arrow" id="dayNext" aria-label="Next day"><svg class="i" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
     </div>
     <div class="badges" id="badges"></div>
 
@@ -820,8 +937,8 @@
 
     <div class="card">
       <div class="magic">
-        <input class="field" id="magic" type="text" placeholder="⚡ Type it: “tea 20”, “uber 250”" autocomplete="off" enterkeyhint="done">
-        <button id="magicGo" aria-label="Add">➜</button>
+        <input class="field" id="magic" type="text" placeholder="Type it: “tea 20”, “uber 250”" autocomplete="off" enterkeyhint="done">
+        <button id="magicGo" aria-label="Add"><svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
       </div>
       <div class="quick hidden" id="quick">
         <small>Again? Tap to add</small>
@@ -866,7 +983,7 @@
 
     <div id="tripDetail" class="hidden">
       <div class="nav">
-        <button class="arrow" id="tripBack" aria-label="All trips">‹</button>
+        <button class="arrow" id="tripBack" aria-label="All trips"><svg class="i" aria-hidden="true"><use href="#i-chevron-left"/></svg></button>
         <div class="navlabel">
           <strong id="tripTitle"></strong>
           <small id="tripDates"></small>
@@ -943,14 +1060,14 @@
   <!-- HISTORY VIEW -->
   <section id="view-history" class="view">
     <div class="nav">
-      <button class="arrow" id="monPrev" aria-label="Previous month">‹</button>
+      <button class="arrow" id="monPrev" aria-label="Previous month"><svg class="i" aria-hidden="true"><use href="#i-chevron-left"/></svg></button>
       <div class="navlabel">
         <strong id="monTitle"></strong>
         <small id="monSub"></small>
       </div>
-      <button class="arrow" id="monNext" aria-label="Next month">›</button>
+      <button class="arrow" id="monNext" aria-label="Next month"><svg class="i" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
     </div>
-    <input class="field search" id="search" type="search" placeholder="🔍  Search all expenses" autocomplete="off">
+    <div class="searchwrap"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><input class="field search" id="search" type="search" placeholder="Search all expenses" autocomplete="off"></div>
 
     <div class="panel">
     <div id="searchWrap" class="hidden">
@@ -960,7 +1077,7 @@
 
     <div id="histMain">
       <div class="card stats tilt" id="stats"></div>
-      <button class="secondary wide" id="shareMonth" style="margin-bottom: 14px">📤 Share this month's summary</button>
+      <button class="secondary wide" id="shareMonth" style="margin-bottom: 14px"><svg class="i" aria-hidden="true"><use href="#i-share"/></svg> Share this month's summary</button>
       <div id="insightWrap" class="hidden">
         <h2>Insights</h2>
         <div class="card"><ul class="insights" id="insights"></ul></div>
@@ -999,17 +1116,17 @@
     <div id="moreHome">
       <div class="nav"><div class="navlabel" style="margin: 0 auto"><span class="eyebrow">Tools &amp; settings</span><strong>More</strong></div></div>
       <div class="panel"><div class="tiles">
-        <button class="card tile tilt" data-sec="wallets"><span class="ti">👛</span><b>Wallets</b><small id="tileWallets"></small></button>
-        <button class="card tile tilt" data-sec="bills"><span class="ti">💡</span><b>Bills</b><small id="tileBills"></small></button>
-        <button class="card tile tilt" data-sec="loans"><span class="ti">🤝</span><b>Lend &amp; borrow</b><small id="tileLoans"></small></button>
-        <button class="card tile tilt" data-sec="wishes"><span class="ti">🎁</span><b>Wishlist</b><small id="tileWishes"></small></button>
-        <button class="card tile tilt" data-sec="badges"><span class="ti">🏆</span><b>Achievements</b><small id="tileBadges"></small></button>
-        <button class="card tile tilt" data-sec="settings"><span class="ti">⚙️</span><b>Settings</b><small>Budget, look, PIN, backup</small></button>
+        <button class="card tile tilt" data-sec="wallets"><span class="ti"><svg class="i" aria-hidden="true"><use href="#i-wallet"/></svg></span><b>Wallets</b><small id="tileWallets"></small></button>
+        <button class="card tile tilt" data-sec="bills"><span class="ti"><svg class="i" aria-hidden="true"><use href="#i-receipt"/></svg></span><b>Bills</b><small id="tileBills"></small></button>
+        <button class="card tile tilt" data-sec="loans"><span class="ti"><svg class="i" aria-hidden="true"><use href="#i-handshake"/></svg></span><b>Lend &amp; borrow</b><small id="tileLoans"></small></button>
+        <button class="card tile tilt" data-sec="wishes"><span class="ti"><svg class="i" aria-hidden="true"><use href="#i-gift"/></svg></span><b>Wishlist</b><small id="tileWishes"></small></button>
+        <button class="card tile tilt" data-sec="badges"><span class="ti"><svg class="i" aria-hidden="true"><use href="#i-trophy"/></svg></span><b>Achievements</b><small id="tileBadges"></small></button>
+        <button class="card tile tilt" data-sec="settings"><span class="ti"><svg class="i" aria-hidden="true"><use href="#i-settings"/></svg></span><b>Settings</b><small>Budget, look, PIN, backup</small></button>
       </div></div>
     </div>
 
     <div id="sec-wallets" class="hidden">
-      <div class="nav"><button class="arrow" data-back aria-label="Back">‹</button><div class="navlabel"><span class="eyebrow">Where your money is</span><strong>Wallets</strong></div><span style="width: 44px"></span></div>
+      <div class="nav"><button class="arrow" data-back aria-label="Back"><svg class="i" aria-hidden="true"><use href="#i-chevron-left"/></svg></button><div class="navlabel"><span class="eyebrow">Where your money is</span><strong>Wallets</strong></div><span style="width: 44px"></span></div>
       <div class="card summary tilt">
         <div class="left-label">Total balance</div>
         <div class="left-amount num" id="walletTotal">0</div>
@@ -1058,10 +1175,9 @@
       </div>
       <h2>Add a wallet</h2>
       <div class="card">
-        <div class="two">
-          <input class="field" id="wlEmoji" type="text" maxlength="4" placeholder="👛" autocomplete="off" style="flex: 0 0 64px; text-align: center">
-          <input class="field" id="wlName" type="text" maxlength="20" placeholder="e.g. bKash, Bank, Card" autocomplete="off">
-        </div>
+        <input class="field" id="wlName" type="text" maxlength="20" placeholder="e.g. bKash, Bank, Card" autocomplete="off">
+        <span class="formlabel" style="margin-top: 12px">Icon</span>
+        <div class="chips iconpick" id="wlIcons"></div>
         <input class="field num" id="wlBal" type="text" inputmode="decimal" placeholder="Money in it right now" autocomplete="off" style="margin-top: 8px">
         <button class="secondary wide" id="wlAdd" style="margin-top: 12px">Add wallet</button>
       </div>
@@ -1074,7 +1190,7 @@
     </div>
 
     <div id="sec-bills" class="hidden">
-      <div class="nav"><button class="arrow" data-back aria-label="Back">‹</button><div class="navlabel"><span class="eyebrow">Due every month</span><strong>Bills</strong></div><span style="width: 44px"></span></div>
+      <div class="nav"><button class="arrow" data-back aria-label="Back"><svg class="i" aria-hidden="true"><use href="#i-chevron-left"/></svg></button><div class="navlabel"><span class="eyebrow">Due every month</span><strong>Bills</strong></div><span style="width: 44px"></span></div>
       <div class="panel">
       <div class="card stats" id="billStats"></div>
       <div class="card" style="padding: 4px 12px"><ul class="list" id="billList"></ul></div>
@@ -1092,7 +1208,7 @@
     </div>
 
     <div id="sec-loans" class="hidden">
-      <div class="nav"><button class="arrow" data-back aria-label="Back">‹</button><div class="navlabel"><span class="eyebrow">Money between friends</span><strong class="mixed">Lend &amp; <em>borrow</em></strong></div><span style="width: 44px"></span></div>
+      <div class="nav"><button class="arrow" data-back aria-label="Back"><svg class="i" aria-hidden="true"><use href="#i-chevron-left"/></svg></button><div class="navlabel"><span class="eyebrow">Money between friends</span><strong class="mixed">Lend &amp; <em>borrow</em></strong></div><span style="width: 44px"></span></div>
       <div class="panel">
       <div class="card stats">
         <div class="stat"><small>Owed to you</small><b class="num good" id="owedToMe"></b></div>
@@ -1125,7 +1241,7 @@
     </div>
 
     <div id="sec-wishes" class="hidden">
-      <div class="nav"><button class="arrow" data-back aria-label="Back">‹</button><div class="navlabel"><span class="eyebrow">Saving up for</span><strong>Wishlist</strong></div><span style="width: 44px"></span></div>
+      <div class="nav"><button class="arrow" data-back aria-label="Back"><svg class="i" aria-hidden="true"><use href="#i-chevron-left"/></svg></button><div class="navlabel"><span class="eyebrow">Saving up for</span><strong>Wishlist</strong></div><span style="width: 44px"></span></div>
       <div class="panel">
       <div class="card stats">
         <div class="stat"><small>On your list</small><b class="num" id="wishCount"></b></div>
@@ -1145,14 +1261,14 @@
     </div>
 
     <div id="sec-badges" class="hidden">
-      <div class="nav"><button class="arrow" data-back aria-label="Back">‹</button><div class="navlabel"><strong>Achievements</strong><small id="badgeCount"></small></div><span style="width: 44px"></span></div>
+      <div class="nav"><button class="arrow" data-back aria-label="Back"><svg class="i" aria-hidden="true"><use href="#i-chevron-left"/></svg></button><div class="navlabel"><strong>Achievements</strong><small id="badgeCount"></small></div><span style="width: 44px"></span></div>
       <div class="panel">
       <div class="badgegrid" id="badgeGrid"></div>
     </div>
     </div>
 
     <div id="sec-settings" class="hidden">
-      <div class="nav"><button class="arrow" data-back aria-label="Back">‹</button><div class="navlabel"><strong>Settings</strong></div><span style="width: 44px"></span></div>
+      <div class="nav"><button class="arrow" data-back aria-label="Back"><svg class="i" aria-hidden="true"><use href="#i-chevron-left"/></svg></button><div class="navlabel"><strong>Settings</strong></div><span style="width: 44px"></span></div>
       <div class="panel">
       <h2>Budget</h2>
       <div class="card">
@@ -1205,10 +1321,9 @@
       <h2>Your categories</h2>
       <div class="card">
         <div class="chips" id="customCatList"></div>
-        <div class="two">
-          <input class="field" id="newCatEmoji" type="text" maxlength="4" placeholder="🏷️" autocomplete="off" style="flex: 0 0 64px; text-align: center">
-          <input class="field" id="newCatName" type="text" maxlength="16" placeholder="e.g. Gym, Gifts, Pets" autocomplete="off">
-        </div>
+        <input class="field" id="newCatName" type="text" maxlength="16" placeholder="e.g. Gym, Gifts, Pets" autocomplete="off">
+        <span class="formlabel" style="margin-top: 12px">Icon</span>
+        <div class="chips iconpick" id="catIcons"></div>
         <button class="secondary wide" id="addCat" style="margin-top: 8px">Add category</button>
         <p class="note end">Tap one of your categories to remove it.</p>
       </div>
@@ -1400,7 +1515,7 @@
 
 <div class="lock hidden" id="lock">
   <div class="lockbox">
-    <div class="lockicon">🔒</div>
+    <div class="lockicon"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg></div>
     <h3 id="lockTitle">Enter your PIN</h3>
     <div class="dots" id="pinDots"><i></i><i></i><i></i><i></i></div>
     <div class="keypad" id="keypad">
@@ -1408,7 +1523,7 @@
       <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
       <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
       <button class="blank" aria-hidden="true"></button><button data-k="0">0</button>
-      <button class="del" data-k="del" aria-label="Delete">⌫</button>
+      <button class="del" data-k="del" aria-label="Delete"><svg class="i" aria-hidden="true"><use href="#i-delete"/></svg></button>
     </div>
     <button class="link" id="pinForgot">Forgot PIN?</button>
     <button class="link hidden" id="pinCancel">Cancel</button>
@@ -1419,21 +1534,21 @@
 (() => {
   const STORE = 'dailyBudget.v1';
   const BASE_CATS = [
-    { id: 'food',      emoji: '🍔', name: 'Food' },
-    { id: 'transport', emoji: '🚌', name: 'Transport' },
-    { id: 'fuel',      emoji: '⛽', name: 'Fuel' },
-    { id: 'groceries', emoji: '🛒', name: 'Groceries' },
-    { id: 'shopping',  emoji: '🛍️', name: 'Shopping' },
-    { id: 'bills',     emoji: '💡', name: 'Bills' },
-    { id: 'fun',       emoji: '🎉', name: 'Fun' },
-    { id: 'health',    emoji: '💊', name: 'Health' },
+    { id: 'food',      icon: 'utensils', name: 'Food' },
+    { id: 'transport', icon: 'bus', name: 'Transport' },
+    { id: 'fuel',      icon: 'fuel', name: 'Fuel' },
+    { id: 'groceries', icon: 'shopping-cart', name: 'Groceries' },
+    { id: 'shopping',  icon: 'shopping-bag', name: 'Shopping' },
+    { id: 'bills',     icon: 'receipt', name: 'Bills' },
+    { id: 'fun',       icon: 'party-popper', name: 'Fun' },
+    { id: 'health',    icon: 'pill', name: 'Health' },
   ];
   const TRIP_EXTRA = [
-    { id: 'stay',    emoji: '🏨', name: 'Stay' },
-    { id: 'tickets', emoji: '🎟️', name: 'Tickets' },
+    { id: 'stay',    icon: 'bed-double', name: 'Stay' },
+    { id: 'tickets', icon: 'ticket', name: 'Tickets' },
   ];
-  const OTHER = { id: 'other', emoji: '📦', name: 'Other' };
-  const PAYBACK = { id: 'payback', emoji: '🙏', name: 'Loan pay-back' };
+  const OTHER = { id: 'other', icon: 'package', name: 'Other' };
+  const PAYBACK = { id: 'payback', icon: 'hand-coins', name: 'Loan pay-back' };
   // Words that hint at a category when typing "tea 20" into quick add.
   const KEYWORDS = {
     food: ['tea', 'cha', 'coffee', 'lunch', 'dinner', 'breakfast', 'snack', 'restaurant', 'pizza', 'burger',
@@ -1457,7 +1572,14 @@
     orange: ['#f97316', '#ffa45c', '#d65a06'],
     pink:   ['#ec4899', '#f681b8', '#c42a77'],
   };
-  const MOODS = ['😞', '😕', '😐', '🙂', '😄'];
+  const MOODS = ['frown', 'annoyed', 'meh', 'smile', 'laugh'];
+  // Lucide icon (https://lucide.dev, ISC). Every icon used is bundled in the sprite at the top of <body>.
+  const ic = (name, cls = '') => `<svg class="i${cls ? ' ' + cls : ''}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+  const WALLET_ICONS = ['wallet', 'banknote', 'smartphone', 'landmark', 'credit-card', 'piggy-bank', 'coins', 'briefcase'];
+  const CAT_ICONS = ['tag', 'dumbbell', 'gift', 'paw-print', 'graduation-cap', 'baby', 'shirt', 'coffee', 'wifi', 'phone',
+                     'house', 'car', 'bike', 'book-open', 'music', 'gamepad-2', 'heart', 'scissors', 'plane', 'briefcase'];
+  const walletIconFor = name => /cash|hand/i.test(name) ? 'banknote' : /bkash|nagad|rocket|upay|mobile|phone/i.test(name) ? 'smartphone'
+    : /bank/i.test(name) ? 'landmark' : /card|visa|master/i.test(name) ? 'credit-card' : /sav|jar|piggy/i.test(name) ? 'piggy-bank' : 'wallet';
   const $ = id => document.getElementById(id);
   const DAY = 864e5;
 
@@ -1480,7 +1602,10 @@
     for (const k of ['budgets', 'entries', 'trips', 'bills', 'loans', 'customCats',
                      'wallets', 'incomes', 'transfers', 'wishes', 'badges', 'recurring']) if (!Array.isArray(d[k])) d[k] = [];
     for (const k of ['limits', 'moods']) if (!d[k] || typeof d[k] !== 'object') d[k] = {};
-    if (!d.wallets.length) d.wallets.push({ id: 'cash', emoji: '💵', name: 'Cash', opening: 0 });
+    if (!d.wallets.length) d.wallets.push({ id: 'cash', icon: 'banknote', name: 'Cash', opening: 0 });
+    // Emoji-era data: give wallets and custom categories Lucide icons instead.
+    for (const w of d.wallets) { if (!w.icon) w.icon = walletIconFor(w.name || ''); delete w.emoji; }
+    for (const c of d.customCats) { if (!c.icon) c.icon = 'tag'; delete c.emoji; }
     if (!d.loansLinked) {
       const wid = (d.wallets.find(w => w.id === d.lastWallet) || d.wallets[0]).id;
       for (const l of d.loans) {
@@ -1568,12 +1693,12 @@
   const tracked = w => !!w.opening || db.incomes.some(i => i.wallet === w.id) || db.transfers.some(x => x.to === w.id)
     || db.recurring.some(r => r.wallet === w.id) || db.loans.some(l => l.dir === 'borrowed' && l.wallet === w.id);
   const walletChipsHtml = (sel, attr) => db.wallets.map(w =>
-    `<button class="chip${w.id === sel ? ' on' : ''}" ${attr}="${w.id}">${w.emoji} ${esc(w.name)}${tracked(w) ? ` <span class="muted num">${signed(balanceOf(w))}</span>` : ''}</button>`).join('');
+    `<button class="chip${w.id === sel ? ' on' : ''}" ${attr}="${w.id}">${ic(w.icon)} ${esc(w.name)}${tracked(w) ? ` <span class="muted num">${signed(balanceOf(w))}</span>` : ''}</button>`).join('');
   const lowNote = id => {
     const w = walletById(id);
     if (!w || !tracked(w)) return '';
     const b = balanceOf(w);
-    return b < 0 ? ` · ⚠️ ${w.name} is at −${fmt(-b)}` : '';
+    return b < 0 ? ` · ${w.name} is below zero (−${fmt(-b)})` : '';
   };
 
   // ---------- categories ----------
@@ -1585,7 +1710,7 @@
       || db.customCats.find(c => c.id === id) || OTHER;
   }
   const chipHtml = (list, isOn, attr) => list.map(c =>
-    `<button class="chip${isOn(c.id) ? ' on' : ''}" ${attr}="${c.id}">${c.emoji} ${esc(c.name)}</button>`).join('');
+    `<button class="chip${isOn(c.id) ? ' on' : ''}" ${attr}="${c.id}">${ic(c.icon)} ${esc(c.name)}</button>`).join('');
 
   // ---------- formatting ----------
   const fmtRaw = n => {
@@ -1635,12 +1760,12 @@
       const lim = limits && limits[id];
       if (lim) {
         const r = v / lim;
-        return `<div class="catrow"><span>${c.emoji}</span><span class="name">${esc(c.name)}
+        return `<div class="catrow"><span>${ic(c.icon)}</span><span class="name">${esc(c.name)}
           <span class="muted">· ${Math.round(r * 100)}% of limit</span></span>
           <span class="val num">${fmt(v)} <span class="muted" style="font-weight:400">/ ${fmt(lim)}</span></span>
           <div class="meter"><i class="${r > 1 ? 'over' : r >= .8 ? 'warn' : ''}" style="width:${Math.min(r, 1) * 100}%"></i></div></div>`;
       }
-      return `<div class="catrow"><span>${c.emoji}</span><span class="name">${esc(c.name)}
+      return `<div class="catrow"><span>${ic(c.icon)}</span><span class="name">${esc(c.name)}
         <span class="muted">· ${total ? Math.round(v / total * 100) : 0}%</span></span>
         <span class="val num">${fmt(v)}</span><div class="meter"><i style="width:${v / max * 100}%"></i></div></div>`;
     }).join('');
@@ -1734,7 +1859,8 @@
     $('hideBtn').classList.toggle('on', !!db.hide);
     const hr = new Date().getHours();
     $('greetName').textContent = db.name ? `Hi, ${db.name}` : 'Daily Budget';
-    $('greetSub').textContent = hr < 5 ? '🌙 Up late?' : hr < 12 ? '🌅 Good morning' : hr < 17 ? '☀️ Good afternoon' : hr < 20 ? '🌇 Good evening' : '🌙 Good evening';
+    $('greetSub').innerHTML = hr < 5 ? `${ic('moon')} Up late?` : hr < 12 ? `${ic('sunrise')} Good morning` : hr < 17 ? `${ic('sun')} Good afternoon`
+      : hr < 20 ? `${ic('sunset')} Good evening` : `${ic('moon')} Good evening`;
     document.documentElement.dataset.daypart = hr >= 5 && hr < 11 ? 'morning' : hr >= 11 && hr < 17 ? 'day' : hr >= 17 && hr < 20 ? 'evening' : 'night';
     $('avatar').textContent = db.name ? db.name.trim().charAt(0).toUpperCase() : db.currency;
 
@@ -1755,19 +1881,19 @@
     let line = '';
     if (rollover) {
       const extra = budget - base;
-      line = extra >= 1 ? `🔁 Includes ${fmt(extra)} you didn't spend earlier this month.`
-        : extra <= -1 ? `🔁 ${fmt(-extra)} less than usual, to make up for spending more earlier this month.`
-        : '🔁 Whatever you don\'t spend rolls over to the rest of the month.';
+      line = extra >= 1 ? `${ic('repeat')} Includes ${fmt(extra)} you didn't spend earlier this month.`
+        : extra <= -1 ? `${ic('repeat')} ${fmt(-extra)} less than usual, to make up for spending more earlier this month.`
+        : `${ic('repeat')} Whatever you don't spend rolls over to the rest of the month.`;
     } else if (isToday && db.goal && left > 0) {
-      line = `🫙 ${fmt(left)} goes into your jar tonight if you stop here.`;
+      line = `${ic('piggy-bank')} ${fmt(left)} goes into your jar tonight if you stop here.`;
     }
-    $('smartLine').textContent = line;
+    $('smartLine').innerHTML = line;
 
     const s = streak();
     const badges = [];
-    if (isToday && s >= 1) badges.push(`<span class="badge">🔥 ${plural(s, 'day')} in a row under budget</span>`);
+    if (isToday && s >= 1) badges.push(`<span class="badge">${ic('flame')} ${plural(s, 'day')} in a row under budget</span>`);
     if (isToday && (db.wallets.length > 1 || db.wallets.some(tracked))) {
-      badges.push(`<button class="badge cool" data-goto="wallets">👛 ${signed(totalBalance())}</button>`);
+      badges.push(`<button class="badge cool" data-goto="wallets">${ic('wallet')} ${signed(totalBalance())}</button>`);
     }
     $('badges').innerHTML = badges.join('');
 
@@ -1781,7 +1907,7 @@
 
     $('moodLabel').textContent = isToday ? 'How\'s today going?' : 'How was that day?';
     $('moods').innerHTML = MOODS.map((m, i) =>
-      `<button class="${db.moods[curDay] === i + 1 ? 'on' : ''}" data-mood="${i + 1}" aria-label="Mood ${i + 1} of 5">${m}</button>`).join('');
+      `<button class="${db.moods[curDay] === i + 1 ? 'on' : ''}" data-mood="${i + 1}" aria-label="Mood ${i + 1} of 5">${ic(m)}</button>`).join('');
 
     const items = db.entries.filter(e => e.date === curDay && !e.trip && !e.bill).sort((a, b) => b.t - a.t);
     const multiWallet = db.wallets.length > 1;
@@ -1791,9 +1917,9 @@
       const time = new Date(e.t).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
       const w = multiWallet && walletById(e.wallet);
       const fund = fundFor(e);
-      const extra = (e.loan ? ' · Lend & borrow' : '') + (fund ? ` · from ${esc(fund.name)}` : '') + (w ? ` · ${w.emoji} ${esc(w.name)}` : '') + (db.hourly ? ` · ${workTime(e.amount)} of work` : '');
+      const extra = (e.loan ? ' · Lend & borrow' : '') + (fund ? ` · from ${esc(fund.name)}` : '') + (w ? ` · ${ic(w.icon)} ${esc(w.name)}` : '') + (db.hourly ? ` · ${workTime(e.amount)} of work` : '');
       return `<li data-id="${e.id}" class="${e.id === editingId ? 'editing' : ''}">
-        <div class="emoji">${c.emoji}</div>
+        <div class="emoji">${ic(c.icon)}</div>
         <div class="info"><div class="title">${esc(e.note || c.name)}</div>
           <div class="meta">${e.note ? esc(c.name) + ' · ' : ''}${time}${extra}</div></div>
         <div class="amt num">${fmt(e.amount)}</div></li>`;
@@ -1811,7 +1937,7 @@
     save(); renderDay();
   });
   $('bellBtn').addEventListener('click', () => {
-    if ($('bellDot').classList.contains('hidden')) { toast('You\'re all caught up ✨'); return; }
+    if ($('bellDot').classList.contains('hidden')) { toast('You\'re all caught up'); return; }
     $('nudges').scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
   $('avatar').addEventListener('click', () => { showTab('more'); showSec('settings'); });
@@ -1824,11 +1950,11 @@
     const { saved, days } = jarSaved();
     const target = db.goal.target;
     const pct = Math.min(100, saved / target * 100);
-    $('jarName').textContent = `🫙 ${db.goal.name}`;
+    $('jarName').innerHTML = `${ic('piggy-bank')} ${esc(db.goal.name)}`;
     $('jarAmt').textContent = `${fmt(saved)} / ${fmt(target)}`;
     $('jarBar').style.width = pct + '%';
     let sub;
-    if (saved >= target) sub = '🎉 Goal reached! You can set a new one in Settings.';
+    if (saved >= target) sub = 'Goal reached! You can set a new one in Settings.';
     else if (days >= 3 && saved > 0) {
       const need = Math.ceil((target - saved) / (saved / days));
       const when = dateOf(addDays(todayKey(), need)).toLocaleDateString(undefined, { month: 'short', year: 'numeric' });
@@ -1845,17 +1971,17 @@
       const i = tripInfo(tr);
       if (i.status !== 'active') continue;
       const state = i.left < 0 ? `${fmt(-i.left)} over budget` : `${fmt(i.perDay)} a day left`;
-      out.push(`<button class="banner info" data-open-trip="${tr.id}"><span>✈️ <b>${esc(tr.name)}</b> · ${state}</span><span class="go">Open ›</span></button>`);
+      out.push(`<button class="banner info" data-open-trip="${tr.id}"><span>${ic('plane')} <b>${esc(tr.name)}</b> · ${state}</span><span class="go">Open <svg class="i" aria-hidden="true"><use href="#i-chevron-right"/></svg></span></button>`);
     }
     db.bills.map(b => ({ b, ...billDue(b) })).filter(x => !x.paid && x.days <= 3).sort((a, b) => a.days - b.days)
-      .forEach(x => out.push(`<div class="banner${x.days < 0 ? '' : ' info'}"><span>💡 <b>${esc(x.b.name)}</b> ${fmt(x.b.amount)} ${dueText(x.days)}</span><button class="go" data-pay="${x.b.id}">Mark paid</button></div>`));
+      .forEach(x => out.push(`<div class="banner${x.days < 0 ? '' : ' info'}"><span>${ic('receipt')} <b>${esc(x.b.name)}</b> ${fmt(x.b.amount)} ${dueText(x.days)}</span><button class="go" data-pay="${x.b.id}">Mark paid</button></div>`));
     for (const a of limitAlerts()) {
       out.push(a.v > a.lim
-        ? `<div class="banner bad"><span>${a.c.emoji} <b>${esc(a.c.name)}</b> is ${fmt(a.v - a.lim)} over its monthly limit.</span></div>`
-        : `<div class="banner"><span>${a.c.emoji} <b>${esc(a.c.name)}</b>: ${fmt(a.v)} of your ${fmt(a.lim)} limit used this month.</span></div>`);
+        ? `<div class="banner bad"><span>${ic(a.c.icon)} <b>${esc(a.c.name)}</b> is ${fmt(a.v - a.lim)} over its monthly limit.</span></div>`
+        : `<div class="banner"><span>${ic(a.c.icon)} <b>${esc(a.c.name)}</b>: ${fmt(a.v)} of your ${fmt(a.lim)} limit used this month.</span></div>`);
     }
     if (new Date().getHours() >= 20 && !dayEntries(curDay).length && db.entries.length >= 3) {
-      out.push('<div class="banner info"><span>🌙 Nothing logged today. Forgot something? If not, that\'s a zero day. 🧘</span></div>');
+      out.push(`<div class="banner info"><span>${ic('moon')} Nothing logged today. Forgot something? If not, that's a zero day.</span></div>`);
     }
     $('nudges').innerHTML = out.join('');
   }
@@ -1878,9 +2004,9 @@
     const since = Math.max(db.lastBackup || 0, db.backupSnooze || 0, dateOf(db.start || todayKey()).getTime());
     const show = isToday && db.entries.length >= 5 && Date.now() - since > 7 * DAY;
     $('backupBanner').classList.toggle('hidden', !show);
-    if (show) $('backupText').textContent = db.lastBackup
-      ? `💾 Last backup was ${Math.floor((Date.now() - db.lastBackup) / DAY)} days ago.`
-      : '💾 You haven\'t saved a backup yet.';
+    if (show) $('backupText').innerHTML = db.lastBackup
+      ? `${ic('save')} Last backup was ${Math.floor((Date.now() - db.lastBackup) / DAY)} days ago.`
+      : `${ic('save')} You haven't saved a backup yet.`;
   }
   function backup() {
     shareFile(`budget-backup-${todayKey()}.json`, JSON.stringify(db, null, 1), 'application/json');
@@ -1909,7 +2035,7 @@
     $('quick').classList.toggle('hidden', !quickItems.length);
     $('quickChips').innerHTML = quickItems.map((e, i) => {
       const c = catOf(e.cat);
-      return `<button class="chip" data-q="${i}">${c.emoji} ${esc(e.note || c.name)} · ${fmt(e.amount)}</button>`;
+      return `<button class="chip" data-q="${i}">${ic(c.icon)} ${esc(e.note || c.name)} · ${fmt(e.amount)}</button>`;
     }).join('');
   }
   $('quickChips').addEventListener('click', ev => {
@@ -1948,7 +2074,7 @@
     $('magic').value = '';
     $('magic').blur();
     const e = addEntry(amount, cat, note);
-    toast(`Added ${note || catOf(cat).name} ${fmt(amount)} · ${catOf(cat).emoji} ${catOf(cat).name}${lowNote(e.wallet)}`, () => {
+    toast(`Added ${note || catOf(cat).name} ${fmt(amount)} · ${catOf(cat).name}${lowNote(e.wallet)}`, () => {
       db.entries = db.entries.filter(x => x.id !== e.id); save(); renderDay();
     });
   }
@@ -1961,9 +2087,9 @@
     if (a) {
       const b = budgetFor(curDay);
       if (b) parts.push(`${Math.round(a / b * 100)}% of a day's budget`);
-      if (db.hourly) parts.push(`⏱️ ${workTime(a)} of your work`);
+      if (db.hourly) parts.push(`${ic('timer')} ${workTime(a)} of your work`);
     }
-    $('amtHint').textContent = parts.join(' · ');
+    $('amtHint').innerHTML = parts.join(' · ');
   }
   $('amt').addEventListener('input', renderHint);
 
@@ -2117,7 +2243,7 @@
       const cls = spent > tr.budget ? 'over' : r >= .8 ? 'warn' : '';
       const label = { active: 'On now', upcoming: 'Upcoming', ended: 'Ended' }[status];
       return `<button class="card tripcard tilt" data-trip="${tr.id}">
-        <div class="top"><b>✈️ ${esc(tr.name)}</b><span class="pill ${status}">${label}</span></div>
+        <div class="top"><b>${ic('plane')} ${esc(tr.name)}</b><span class="pill ${status}">${label}</span></div>
         <div class="sub">${tripRange(tr)}${tr.people.length ? ` · ${tr.people.length + 1} people` : ''}</div>
         <div class="meter"><i class="${cls}" style="width:${Math.min(r, 1) * 100}%"></i></div>
         <div class="sub num">${fmt(spent)} of ${fmt(tr.budget)} · ${left < 0 ? fmt(-left) + ' over' : fmt(left) + ' left'}</div>
@@ -2159,14 +2285,14 @@
     $('tripLeftLabel').textContent = info.left < 0 ? 'Over budget by' : 'Left for the trip';
     countTo($('tripLeftAmount'), Math.abs(info.left));
     $('tripSpentOf').textContent = `Spent ${fmt(info.spent)} of ${fmt(tr.budget)}`;
-    $('tripSmart').textContent =
+    $('tripSmart').innerHTML =
       info.status === 'active' ? (info.left > 0
-        ? `📅 You can spend about ${fmt(info.perDay)} a day for the ${plural(info.daysLeft, 'day')} left.`
-        : '📅 The trip budget is used up.')
+        ? `${ic('calendar')} You can spend about ${fmt(info.perDay)} a day for the ${plural(info.daysLeft, 'day')} left.`
+        : `${ic('calendar')} The trip budget is used up.`)
       : info.status === 'upcoming'
-        ? `⏳ Starts in ${plural(dayDiff(todayKey(), tr.start), 'day')}. That's about ${fmt(info.perDay)} a day.`
-        : info.left >= 0 ? `🏁 Trip over. You stayed ${fmt(info.left)} under budget.`
-        : `🏁 Trip over. You went ${fmt(-info.left)} over budget.`;
+        ? `${ic('hourglass')} Starts in ${plural(dayDiff(todayKey(), tr.start), 'day')}. That's about ${fmt(info.perDay)} a day.`
+        : info.left >= 0 ? `${ic('flag')} Trip over. You stayed ${fmt(info.left)} under budget.`
+        : `${ic('flag')} Trip over. You went ${fmt(-info.left)} over budget.`;
 
     $('tripCatChips').innerHTML = chipHtml(tripCats(), id => id === tripCat, 'data-tcat');
     $('tripWho').classList.toggle('hidden', !multi);
@@ -2191,11 +2317,11 @@
       $('tripSettle').innerHTML = people.map(p =>
         `<div class="prow"><span>${name(p)}</span><span class="muted num">paid ${fmt(bal[p].paid)} · share ${fmt(bal[p].share)}</span></div>`).join('')
         + '<div class="settle">' + (pays.length ? pays.map((x, i) =>
-          `<div class="payline"><span>➡️ <b>${name(x.from)}</b> ${x.from === 'You' ? 'pay' : 'pays'} <b>${x.to === 'You' ? 'you' : esc(x.to)}</b> <b class="num">${fmt(x.amt)}</b></span><button class="go" data-settle="${i}">${x.from === 'You' ? 'Pay back' : x.to === 'You' ? 'Got paid' : 'Settle'}</button></div>`).join('')
-          : '<div>✅ Everyone is even.</div>') + '</div>'
+          `<div class="payline"><span>${ic('arrow-right')} <b>${name(x.from)}</b> ${x.from === 'You' ? 'pay' : 'pays'} <b>${x.to === 'You' ? 'you' : esc(x.to)}</b> <b class="num">${fmt(x.amt)}</b></span><button class="go" data-settle="${i}">${x.from === 'You' ? 'Pay back' : x.to === 'You' ? 'Got paid' : 'Settle'}</button></div>`).join('')
+          : `<div>${ic('circle-check')} Everyone is even.</div>`) + '</div>'
         + ((tr.settlements || []).length ? '<div class="settled-head">Paid back so far</div>' : '')
         + (tr.settlements || []).map((s, i) =>
-          `<div class="prow muted"><span>✓ ${name(s.from)} paid ${s.to === 'You' ? 'you' : esc(s.to)} · ${short(s.date)}</span><span class="num">${fmt(s.amount)} <button class="x" data-unsettle="${i}" aria-label="Remove this payment">×</button></span></div>`).join('');
+          `<div class="prow muted"><span>${ic('check')} ${name(s.from)} paid ${s.to === 'You' ? 'you' : esc(s.to)} · ${short(s.date)}</span><span class="num">${fmt(s.amount)} <button class="x" data-unsettle="${i}" aria-label="Remove this payment">×</button></span></div>`).join('');
       lastPays = pays;
     }
     $('tripCatBreak').innerHTML = catBreakHtml(es);
@@ -2208,7 +2334,7 @@
         if (e.shares) who += ' · ' + Object.entries(e.shares).map(([q, v]) => `${q === 'You' ? 'you' : esc(q)} ${fmt(v)}`).join(', ');
         else if (e.split && e.split.length < people.length) who += ` · split ${e.split.length} ways`;
       }
-      return `<li data-te="${e.id}"><div class="emoji">${c.emoji}</div>
+      return `<li data-te="${e.id}"><div class="emoji">${ic(c.icon)}</div>
         <div class="info"><div class="title">${esc(e.note || c.name)}</div>
           <div class="meta">${short(e.date)}${who}</div></div>
         <div class="amt num">${fmt(e.amount)}</div></li>`;
@@ -2255,7 +2381,7 @@
     $('ssQuick').innerHTML = quick.map(([v, label]) => `<button class="chip${typed === v ? ' on' : ''}" data-sv="${v}">${label}</button>`).join('');
     $('ssHint').textContent = !typed ? 'Type how much, or tap an amount below.'
       : typed > owed + .004 ? `That's more than the ${fmt(owed)} owed. Only ${fmt(owed)} will be recorded.`
-      : typed >= owed - .004 ? 'This settles it completely. 🎉'
+      : typed >= owed - .004 ? 'This settles it completely.'
       : `${fmt(owed - typed)} will still be owed after this.`;
     // Only money that moves to or from you touches one of your wallets.
     const mine = x.from === 'You' || x.to === 'You';
@@ -2290,7 +2416,7 @@
     const w = walletById(s.wallet);
     const left = Math.round((owed - amount) * 100) / 100;
     const move = s.to === 'You' ? ` · +${fmt(amount)} into ${w.name}` : s.from === 'You' ? ` · −${fmt(amount)} from ${w.name}${lowNote(w.id)}` : '';
-    toast((left > .004 ? `${fmt(left)} still owed` : 'Settled 🎉') + move, () => { tr.settlements = tr.settlements.filter(y => y !== s); save(); });
+    toast((left > .004 ? `${fmt(left)} still owed` : 'Settled') + move, () => { tr.settlements = tr.settlements.filter(y => y !== s); save(); });
   });
   $('ssClose').addEventListener('click', closeSettle);
   $('setSheet').addEventListener('click', e => { if (e.target.id === 'setSheet') closeSettle(); });
@@ -2473,7 +2599,7 @@
     $('billList').innerHTML = rows.length ? rows.map(r => {
       const when = r.paid ? `Paid ${short(r.paid.date)}`
         : `Due ${short(r.due)} · ${r.days < 0 ? `${plural(-r.days, 'day')} late` : r.days === 0 ? 'today' : r.days === 1 ? 'tomorrow' : `in ${r.days} days`}`;
-      return `<li data-bill="${r.b.id}"><div class="emoji">${r.paid ? '✅' : r.days < 0 ? '⚠️' : '💡'}</div>
+      return `<li data-bill="${r.b.id}"><div class="emoji">${ic(r.paid ? 'circle-check' : r.days < 0 ? 'triangle-alert' : 'receipt')}</div>
         <div class="info"><div class="title">${esc(r.b.name)}</div><div class="meta">${when}</div></div>
         <div class="amt num">${fmt(r.b.amount)}</div>
         <button class="x" data-delbill="${r.b.id}" aria-label="Delete bill">×</button></li>`;
@@ -2532,16 +2658,16 @@
       const meta = [
         l.note ? esc(l.note) : '',
         l.settled ? 'Paid back ' + short(l.settledOn) : paid ? `${fmt(paid)} of ${fmt(l.amount)} paid back` : ago(l.date),
-        multi && w ? `${w.emoji} ${esc(w.name)}` : '',
+        multi && w ? `${ic(w.icon)} ${esc(w.name)}` : '',
       ].filter(Boolean).join(' · ');
       const bar = !l.settled && paid ? `<div class="meter"><i style="width:${Math.min(100, paid / l.amount * 100)}%"></i></div>` : '';
-      return `<li data-loan="${l.id}"><div class="emoji">${l.dir === 'lent' ? '🤝' : '🙏'}</div>
+      return `<li data-loan="${l.id}"><div class="emoji">${ic(l.dir === 'lent' ? 'handshake' : 'hand-coins')}</div>
         <div class="info"><div class="title">${l.dir === 'lent' ? `${esc(l.person)} owes you` : `You owe ${esc(l.person)}`}</div>
           <div class="meta">${meta}</div>${bar}</div>
         <div class="loanright"><div class="amt num">${fmt(l.settled ? l.amount : leftOf(l))}</div>
-          ${l.settled ? '<span class="meta">✓ Done</span>' : `<span class="loanbtn">${l.dir === 'lent' ? 'Got paid' : 'Pay back'}</span>`}</div></li>`;
+          ${l.settled ? `<span class="meta">${ic('check')} Done</span>` : `<span class="loanbtn">${l.dir === 'lent' ? 'Got paid' : 'Pay back'}</span>`}</div></li>`;
     };
-    $('loanList').innerHTML = open.length ? open.map(row).join('') : '<li class="empty" style="display:block">Nobody owes anybody. 🎉</li>';
+    $('loanList').innerHTML = open.length ? open.map(row).join('') : '<li class="empty" style="display:block">Nobody owes anybody.</li>';
     $('settledWrap').classList.toggle('hidden', !done.length);
     $('settledList').innerHTML = done.map(row).join('');
     $('loanWalletWrap').classList.toggle('hidden', !multi);
@@ -2609,16 +2735,16 @@
     $('payWallets').innerHTML = walletChipsHtml(payW, 'data-pw');
     $('payHint').textContent = !typed ? 'Type how much, or tap an amount below.'
       : typed > rem + .004 ? `That's more than the ${fmt(rem)} left. Only ${fmt(rem)} will be recorded.`
-      : typed >= rem - .004 ? 'This pays it off completely. 🎉'
+      : typed >= rem - .004 ? 'This pays it off completely.'
       : `${fmt(rem - typed)} will still be left after this.`;
     const multi = db.wallets.length > 1;
     const hist = (l.payments || []).map((x, i) => ({ x, i })).sort((a, b) => (b.x.t || 0) - (a.x.t || 0));
     $('payHistWrap').classList.toggle('hidden', !hist.length);
     $('payHist').innerHTML = hist.map(({ x, i }) => {
       const w = walletById(x.wallet);
-      return `<li><div class="emoji">${lent ? '📥' : '📤'}</div>
+      return `<li><div class="emoji">${ic(lent ? 'arrow-down-left' : 'arrow-up-right')}</div>
         <div class="info"><div class="title num">${fmt(x.amount)}</div>
-          <div class="meta">${dateOf(x.date).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })}${multi && w ? ` · ${w.emoji} ${esc(w.name)}` : ''}</div></div>
+          <div class="meta">${dateOf(x.date).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })}${multi && w ? ` · ${ic(w.icon)} ${esc(w.name)}` : ''}</div></div>
         <button class="x" data-delpay="${i}" aria-label="Remove this payment">×</button></li>`;
     }).join('');
     document.querySelectorAll('[data-cur]').forEach(el => el.textContent = db.currency);
@@ -2662,7 +2788,7 @@
     save();
     const w = walletById(pay.wallet);
     const move = w ? ` · ${l.dir === 'lent' ? '+' : '−'}${fmt(amt)} ${l.dir === 'lent' ? 'into' : 'from'} ${w.name}` : '';
-    toast((full ? 'Paid back in full 🎉' : `${fmt(leftOf(l))} still left`) + move + (spent ? ' · in today\'s expenses' : '')
+    toast((full ? 'Paid back in full' : `${fmt(leftOf(l))} still left`) + move + (spent ? ' · in today\'s expenses' : '')
           + (l.dir === 'borrowed' ? lowNote(pay.wallet) : ''), () => {
       l.payments = l.payments.filter(x => x !== pay);
       if (spent) db.entries = db.entries.filter(x => x !== spent);
@@ -2702,7 +2828,7 @@
     $('walletSub').textContent = `Across ${plural(db.wallets.length, 'wallet')}`;
     $('walletList').innerHTML = db.wallets.map(w => {
       const b = balanceOf(w);
-      return `<li data-wl="${w.id}"><div class="emoji">${w.emoji}</div>
+      return `<li data-wl="${w.id}"><div class="emoji">${ic(w.icon)}</div>
         <div class="info"><div class="title">${esc(w.name)}</div><div class="meta">Tap to correct the balance</div></div>
         <div class="amt num${b < 0 ? ' bad' : ''}">${signed(b)}</div>
         ${db.wallets.length > 1 ? `<button class="x" data-delwl="${w.id}" aria-label="Remove wallet">×</button>` : ''}</li>`;
@@ -2711,7 +2837,7 @@
     $('incWallets').classList.toggle('hidden', !multi);
     $('incWallets').innerHTML = walletChipsHtml(incWallet(), 'data-iw');
     $('moveWrap').classList.toggle('hidden', !multi);
-    const opts = db.wallets.map(w => `<option value="${w.id}">${w.emoji} ${esc(w.name)}</option>`).join('');
+    const opts = db.wallets.map(w => `<option value="${w.id}">${esc(w.name)}</option>`).join('');
     const keepFrom = $('trFrom').value, keepTo = $('trTo').value;
     $('trFrom').innerHTML = opts; $('trTo').innerHTML = opts;
     $('trFrom').value = walletById(keepFrom) ? keepFrom : db.wallets[0].id;
@@ -2731,17 +2857,17 @@
     $('moneyLog').innerHTML = log.map(x => {
       if (x.kind === 'loan') {
         const w = walletById(x.wallet);
-        return `<li data-log="loan:${x.id}"><div class="emoji">${x.inflow ? '📥' : '📤'}</div><div class="info"><div class="title">${esc(x.label)}</div>
-          <div class="meta">${short(x.date)}${w ? ` · ${x.inflow ? 'into' : 'from'} ${w.emoji} ${esc(w.name)}` : ''}</div></div>
+        return `<li data-log="loan:${x.id}"><div class="emoji">${ic(x.inflow ? 'arrow-down-left' : 'arrow-up-right')}</div><div class="info"><div class="title">${esc(x.label)}</div>
+          <div class="meta">${short(x.date)}${w ? ` · ${x.inflow ? 'into' : 'from'} ${ic(w.icon)} ${esc(w.name)}` : ''}</div></div>
           <div class="amt num ${x.inflow ? 'good' : 'bad'}">${x.inflow ? '+' : '−'}${fmt(x.amount)}</div></li>`;
       }
       if (x.kind === 'in') {
         const w = walletById(x.wallet);
-        return `<li data-log="in:${x.id}"><div class="emoji">💰</div><div class="info"><div class="title">${esc(x.note)}</div>
-          <div class="meta">${short(x.date)}${w ? ` · into ${w.emoji} ${esc(w.name)}` : ''}</div></div><div class="amt num good">+${fmt(x.amount)}</div></li>`;
+        return `<li data-log="in:${x.id}"><div class="emoji">${ic('banknote')}</div><div class="info"><div class="title">${esc(x.note)}</div>
+          <div class="meta">${short(x.date)}${w ? ` · into ${ic(w.icon)} ${esc(w.name)}` : ''}</div></div><div class="amt num good">+${fmt(x.amount)}</div></li>`;
       }
       const f = walletById(x.from), to = walletById(x.to);
-      return `<li data-log="move:${x.id}"><div class="emoji">🔄</div><div class="info"><div class="title">${f ? esc(f.name) : '?'} → ${to ? esc(to.name) : '?'}</div>
+      return `<li data-log="move:${x.id}"><div class="emoji">${ic('arrow-left-right')}</div><div class="info"><div class="title">${f ? esc(f.name) : '?'} ${ic('arrow-right')} ${to ? esc(to.name) : '?'}</div>
         <div class="meta">${short(x.date)}</div></div><div class="amt num">${fmt(x.amount)}</div></li>`;
     }).join('');
   }
@@ -2803,12 +2929,22 @@
     const name = $('wlName').value.trim();
     if (!name) { $('wlName').focus(); return; }
     const bal = parseFloat(String($('wlBal').value).replace(/,/g, ''));
-    db.wallets.push({ id: 'w' + uid(), emoji: $('wlEmoji').value.trim() || '👛', name, opening: isFinite(bal) ? bal : 0 });
+    db.wallets.push({ id: 'w' + uid(), icon: wlIcon, name, opening: isFinite(bal) ? bal : 0 });
     save();
-    $('wlName').value = $('wlEmoji').value = $('wlBal').value = '';
+    $('wlName').value = $('wlBal').value = '';
+    wlIcon = 'wallet';
     renderWallets(); renderCats();
     toast(`${name} added`);
   });
+  let wlIcon = 'wallet', catIcon = 'tag';
+  const pickHtml = (list, sel, attr) => list.map(n => `<button class="chip${n === sel ? ' on' : ''}" ${attr}="${n}" aria-label="${n}">${ic(n)}</button>`).join('');
+  function renderIconPickers() {
+    $('wlIcons').innerHTML = pickHtml(WALLET_ICONS, wlIcon, 'data-wli');
+    $('catIcons').innerHTML = pickHtml(CAT_ICONS, catIcon, 'data-cti');
+  }
+  $('wlIcons').addEventListener('click', e => { const b = e.target.closest('[data-wli]'); if (b) { wlIcon = b.dataset.wli; renderIconPickers(); } });
+  $('catIcons').addEventListener('click', e => { const b = e.target.closest('[data-cti]'); if (b) { catIcon = b.dataset.cti; renderIconPickers(); } });
+  $('wlName').addEventListener('input', () => { wlIcon = walletIconFor($('wlName').value); renderIconPickers(); });
   $('moneyLog').addEventListener('click', ev => {
     const li = ev.target.closest('[data-log]');
     if (!li) return;
@@ -2844,7 +2980,7 @@
     if (!arrived.length) return;
     save();
     const sum = arrived.reduce((s, r) => s + r.amount, 0);
-    setTimeout(() => toast(arrived.length === 1 ? `💸 ${arrived[0].name}: +${fmt(sum)} arrived` : `💸 +${fmt(sum)} arrived (${arrived.length} payments)`), 600);
+    setTimeout(() => toast(arrived.length === 1 ? `${arrived[0].name}: +${fmt(sum)} arrived` : `+${fmt(sum)} arrived (${arrived.length} payments)`), 600);
   }
   function renderRecCard(isToday) {
     const show = isToday && db.recurring.length;
@@ -2852,11 +2988,11 @@
     if (!show) return;
     $('recRows').innerHTML = [...db.recurring].sort((a, b) => a.next.localeCompare(b.next)).map(r => {
       if (!r.fund) {
-        return `<div class="recrow" data-recid="${r.id}"><div class="rtop"><span>💸 <b>${esc(r.name)}</b></span><span class="num good">+${fmt(r.amount)}</span></div>
+        return `<div class="recrow" data-recid="${r.id}"><div class="rtop"><span>${ic('repeat')} <b>${esc(r.name)}</b></span><span class="num good">+${fmt(r.amount)}</span></div>
           <div class="sub">Every ${plural(r.every, 'day')} · next ${whenText(r.next)}</div></div>`;
       }
       const c = catOf(r.fund), left = fundLeft(r), ratio = Math.max(0, left) / r.amount;
-      return `<div class="recrow" data-recid="${r.id}"><div class="rtop"><span>${c.emoji} <b>${esc(r.name)}</b></span><span class="num${left < 0 ? ' bad' : ''}">${signed(left)} left</span></div>
+      return `<div class="recrow" data-recid="${r.id}"><div class="rtop"><span>${ic(c.icon)} <b>${esc(r.name)}</b></span><span class="num${left < 0 ? ' bad' : ''}">${signed(left)} left</span></div>
         <div class="meter"><i class="${left < 0 ? 'over' : ratio < .2 ? 'warn' : ''}" style="width:${Math.min(1, ratio) * 100}%"></i></div>
         <div class="sub">${fmt(r.amount)} every ${plural(r.every, 'day')} for ${esc(c.name)} · next ${whenText(r.next)}</div></div>`;
     }).join('');
@@ -2866,14 +3002,14 @@
     $('recList').innerHTML = db.recurring.map(r => {
       const w = walletById(r.wallet);
       const what = r.fund ? `for ${esc(catOf(r.fund).name)} · ${signed(fundLeft(r))} left` : 'everyday money';
-      return `<li data-rec="${r.id}"><div class="emoji">${r.fund ? catOf(r.fund).emoji : '💸'}</div>
+      return `<li data-rec="${r.id}"><div class="emoji">${ic(r.fund ? catOf(r.fund).icon : 'repeat')}</div>
         <div class="info"><div class="title">${esc(r.name)}</div>
-          <div class="meta">Every ${plural(r.every, 'day')} · ${what} · next ${whenText(r.next)}${w && db.wallets.length > 1 ? ` · into ${w.emoji} ${esc(w.name)}` : ''}</div></div>
+          <div class="meta">Every ${plural(r.every, 'day')} · ${what} · next ${whenText(r.next)}${w && db.wallets.length > 1 ? ` · into ${ic(w.icon)} ${esc(w.name)}` : ''}</div></div>
         <div class="amt num good">+${fmt(r.amount)}</div></li>`;
     }).join('');
     const keep = $('recFund').value;
     $('recFund').innerHTML = '<option value="">Everyday spending</option>'
-      + dailyCats().map(c => `<option value="${c.id}">Only ${c.emoji} ${esc(c.name)}</option>`).join('');
+      + dailyCats().map(c => `<option value="${c.id}">Only ${esc(c.name)}</option>`).join('');
     $('recFund').value = keep;
     if (!$('recNext').value) $('recNext').value = todayKey();
     $('recWallets').classList.toggle('hidden', db.wallets.length < 2);
@@ -2936,7 +3072,7 @@
     $('rsLast').value = last ? last.date : '';
     $('rsLast').max = todayKey();
     $('rsFund').innerHTML = '<option value="">Everyday spending</option>'
-      + dailyCats().map(c => `<option value="${c.id}">Only ${c.emoji} ${esc(c.name)}</option>`).join('');
+      + dailyCats().map(c => `<option value="${c.id}">Only ${esc(c.name)}</option>`).join('');
     $('rsFund').value = r.fund || '';
     renderRecEdit();
     $('recSheet').classList.remove('hidden');
@@ -3019,10 +3155,10 @@
     $('wishTotal').textContent = fmt(list.reduce((s, w) => s + w.price, 0));
     $('wishList').innerHTML = list.length ? list.map(w => {
       const cool = Math.max(0, 7 - dayDiff(w.added, todayKey()));
-      const parts = [cool ? `🧊 Think it over: ${plural(cool, 'more day')}` : '✅ You waited a week'];
+      const parts = [cool ? `${ic('snowflake')} Think it over: ${plural(cool, 'more day')}` : `${ic('check')} You waited a week`];
       if (rate > 0) parts.push(`≈ ${plural(Math.ceil(w.price / rate), 'day')} of saving`);
       if (db.hourly) parts.push(`${workTime(w.price)} of work`);
-      return `<li data-wish="${w.id}"><div class="emoji">🎁</div>
+      return `<li data-wish="${w.id}"><div class="emoji">${ic('gift')}</div>
         <div class="info"><div class="title">${esc(w.name)}</div><div class="meta">${parts.join(' · ')}</div></div>
         <div class="amt num">${fmt(w.price)}</div>
         <button class="x" data-delwish="${w.id}" aria-label="Remove">×</button></li>`;
@@ -3063,24 +3199,24 @@
 
   // ---------- achievements ----------
   const BADGES = [
-    ['first',    '🌱', 'First step',     'Log your first expense',                    s => s.entries >= 1],
-    ['streak3',  '🔥', 'On a roll',      '3 days in a row under budget',              s => s.best >= 3],
-    ['streak7',  '⚡', 'Week warrior',   '7 days in a row under budget',              s => s.best >= 7],
-    ['streak30', '🛡️', 'Iron will',      '30 days in a row under budget',             s => s.best >= 30],
-    ['zero',     '🧘', 'Zero day',       'Get through a day spending nothing',        s => s.zero],
-    ['save1',    '💎', 'Saver',          () => `Stay ${fmtRaw(1000)} under budget in total`,  s => s.saved >= 1000],
-    ['save10',   '🏦', 'Vault',          () => `Stay ${fmtRaw(10000)} under budget in total`, s => s.saved >= 10000],
-    ['goal',     '🎯', 'Goal getter',    'Fill your savings jar',                     s => s.goalDone],
-    ['trip',     '✈️', 'Explorer',       'Plan your first trip',                      s => s.trips >= 1],
-    ['split',    '🤝', 'Fair share',     'Split a trip cost with friends',            s => s.split],
-    ['bill',     '⏰', 'On time',        'Pay a bill by its due date',                s => s.billOnTime],
-    ['wallets',  '👛', 'Organised',      'Use two or more wallets',                   s => s.wallets >= 2],
-    ['income',   '💰', 'Money in',       'Record some income',                        s => s.incomes >= 1],
-    ['mood',     '🌈', 'Self-aware',     'Log your mood on 7 days',                   s => s.moods >= 7],
-    ['wish',     '🎁', 'Patient buyer',  'Buy a wishlist item after waiting a week',  s => s.wishBought >= 1],
-    ['backup',   '💾', 'Safe keeper',    'Save a backup',                             s => !!db.lastBackup],
-    ['log100',   '📒', 'Record keeper',  'Log 100 expenses',                          s => s.entries >= 100],
-    ['log500',   '🗂️', 'Archivist',      'Log 500 expenses',                          s => s.entries >= 500],
+    ['first',    'sprout', 'First step',     'Log your first expense',                    s => s.entries >= 1],
+    ['streak3',  'flame', 'On a roll',      '3 days in a row under budget',              s => s.best >= 3],
+    ['streak7',  'zap', 'Week warrior',   '7 days in a row under budget',              s => s.best >= 7],
+    ['streak30', 'shield', 'Iron will',      '30 days in a row under budget',             s => s.best >= 30],
+    ['zero',     'leaf', 'Zero day',       'Get through a day spending nothing',        s => s.zero],
+    ['save1',    'gem', 'Saver',          () => `Stay ${fmtRaw(1000)} under budget in total`,  s => s.saved >= 1000],
+    ['save10',   'landmark', 'Vault',          () => `Stay ${fmtRaw(10000)} under budget in total`, s => s.saved >= 10000],
+    ['goal',     'target', 'Goal getter',    'Fill your savings jar',                     s => s.goalDone],
+    ['trip',     'plane', 'Explorer',       'Plan your first trip',                      s => s.trips >= 1],
+    ['split',    'handshake', 'Fair share',     'Split a trip cost with friends',            s => s.split],
+    ['bill',     'alarm-clock', 'On time',        'Pay a bill by its due date',                s => s.billOnTime],
+    ['wallets',  'wallet', 'Organised',      'Use two or more wallets',                   s => s.wallets >= 2],
+    ['income',   'banknote', 'Money in',       'Record some income',                        s => s.incomes >= 1],
+    ['mood',     'rainbow', 'Self-aware',     'Log your mood on 7 days',                   s => s.moods >= 7],
+    ['wish',     'gift', 'Patient buyer',  'Buy a wishlist item after waiting a week',  s => s.wishBought >= 1],
+    ['backup',   'save', 'Safe keeper',    'Save a backup',                             s => !!db.lastBackup],
+    ['log100',   'notebook', 'Record keeper',  'Log 100 expenses',                          s => s.entries >= 100],
+    ['log500',   'archive', 'Archivist',      'Log 500 expenses',                          s => s.entries >= 500],
   ];
   function badgeStats() {
     const t = todayKey();
@@ -3117,14 +3253,14 @@
     if (!fresh.length) return;
     db.badges.push(...fresh.map(b => b[0]));
     try { localStorage.setItem(STORE, JSON.stringify(db)); } catch (e) {}
-    setTimeout(() => toast(`🏆 Unlocked: ${fresh[0][2]}${fresh.length > 1 ? ` + ${fresh.length - 1} more` : ''}`), 1400);
+    setTimeout(() => toast(`Unlocked: ${fresh[0][2]}${fresh.length > 1 ? ` + ${fresh.length - 1} more` : ''}`), 1400);
     if (moreSec === 'badges') renderBadges();
   }
   function renderBadges() {
     $('badgeCount').textContent = `${db.badges.length} of ${BADGES.length} unlocked`;
     $('badgeGrid').innerHTML = BADGES.map(([id, e, name, hint]) => {
       const on = db.badges.includes(id);
-      return `<div class="bdg${on ? ' on' : ''}"><span class="e">${on ? e : '🔒'}</span><b>${name}</b><small>${typeof hint === 'function' ? hint() : hint}</small></div>`;
+      return `<div class="bdg${on ? ' on' : ''}"><span class="e">${ic(on ? e : 'lock')}</span><b>${name}</b><small>${typeof hint === 'function' ? hint() : hint}</small></div>`;
     }).join('');
   }
 
@@ -3165,7 +3301,7 @@
       <div class="stat"><small>${saved < 0 ? 'Overspent' : 'Saved'}</small><b class="num ${saved < 0 ? 'bad' : 'good'}">${fmt(saved)}</b></div>
       <div class="stat"><small>Daily average</small><b class="num">${fmt(days.length ? spent / days.length : 0)}</b></div>
       <div class="stat"><small>Days within budget</small><b class="num">${within} of ${days.length}</b></div>
-      <div class="stat"><small>Best streak</small><b class="num">🔥 ${best}</b></div>`;
+      <div class="stat"><small>Best streak</small><b class="num">${ic('flame')} ${best}</b></div>`;
 
     // Insights
     const ins = [];
@@ -3174,7 +3310,7 @@
       const forecast = spent / days.length * (days.length + rest);
       let full = budget;
       for (let i = 1; i <= rest; i++) full += budgetFor(addDays(t, i));
-      ins.push(['📈', `At this pace you'll spend <b>${fmt(forecast)}</b> this month — ${forecast > full
+      ins.push([ic('trending-up'), `At this pace you'll spend <b>${fmt(forecast)}</b> this month — ${forecast > full
         ? `<b>${fmt(forecast - full)} over</b>` : `${fmt(full - forecast)} under`} budget.`]);
       // Same point last month
       const lm = shiftMonth(curMonth, -1), dayNo = dateOf(t).getDate();
@@ -3182,7 +3318,7 @@
         .reduce((s, e) => s + e.amount, 0);
       if (lastSoFar > 0) {
         const ch = Math.round((spent - lastSoFar) / lastSoFar * 100);
-        ins.push(['📊', `${fmt(spent)} so far, vs ${fmt(lastSoFar)} by this day last month — <b>${ch > 0 ? `${ch}% more` : ch < 0 ? `${-ch}% less` : 'the same'}</b>.`]);
+        ins.push([ic('chart-column'), `${fmt(spent)} so far, vs ${fmt(lastSoFar)} by this day last month — <b>${ch > 0 ? `${ch}% more` : ch < 0 ? `${-ch}% less` : 'the same'}</b>.`]);
       }
     }
     const byNote = {};
@@ -3194,11 +3330,11 @@
     }
     const habit = Object.values(byNote).filter(g => g.n >= 3).sort((a, b) => b.n - a.n || b.sum - a.sum)[0];
     if (habit && days.length) {
-      ins.push(['🔁', `<b>${esc(habit.name)}</b>: ${habit.n} times this month, ${fmt(habit.sum)}. Keep it up and that's about <b>${fmt(habit.sum / days.length * 365)}</b> a year.`]);
+      ins.push([ic('repeat'), `<b>${esc(habit.name)}</b>: ${habit.n} times this month, ${fmt(habit.sum)}. Keep it up and that's about <b>${fmt(habit.sum / days.length * 365)}</b> a year.`]);
     }
     if (monthEntries.length) {
       const big = monthEntries.reduce((a, b) => b.amount > a.amount ? b : a);
-      ins.push(['💥', `Biggest expense: <b>${esc(big.note || catOf(big.cat).name)}</b>, ${fmt(big.amount)} on ${short(big.date)}.`]);
+      ins.push([ic('zap'), `Biggest expense: <b>${esc(big.note || catOf(big.cat).name)}</b>, ${fmt(big.amount)} on ${short(big.date)}.`]);
     }
     const allDays = [];
     for (let k = f; k < t; k = addDays(k, 1)) allDays.push(k);
@@ -3208,7 +3344,7 @@
       const top = wk.map((w, i) => ({ i, avg: w.n ? w.sum / w.n : 0 })).sort((a, b) => b.avg - a.avg)[0];
       if (top.avg > 0) {
         const name = new Date(2023, 0, 1 + top.i).toLocaleDateString(undefined, { weekday: 'long' });
-        ins.push(['📅', `You spend the most on <b>${name}s</b> — ${fmt(top.avg)} on average.`]);
+        ins.push([ic('calendar'), `You spend the most on <b>${name}s</b> — ${fmt(top.avg)} on average.`]);
       }
     }
     // Mood vs money
@@ -3217,32 +3353,32 @@
     const low = moodDays.filter(([, v]) => v <= 2).map(([k]) => k), high = moodDays.filter(([, v]) => v >= 4).map(([k]) => k);
     if (low.length >= 3 && high.length >= 3) {
       const a = avgOf(low), b = avgOf(high);
-      if (b > 0 && a > b * 1.15) ins.push(['😕', `On rough days you spend <b>${Math.round((a / b - 1) * 100)}% more</b> (${fmt(a)} vs ${fmt(b)}).`]);
-      else if (a > 0 && b > a * 1.15) ins.push(['😄', `On great days you spend <b>${Math.round((b / a - 1) * 100)}% more</b> (${fmt(b)} vs ${fmt(a)}).`]);
+      if (b > 0 && a > b * 1.15) ins.push([ic('frown'), `On rough days you spend <b>${Math.round((a / b - 1) * 100)}% more</b> (${fmt(a)} vs ${fmt(b)}).`]);
+      else if (a > 0 && b > a * 1.15) ins.push([ic('laugh'), `On great days you spend <b>${Math.round((b / a - 1) * 100)}% more</b> (${fmt(b)} vs ${fmt(a)}).`]);
     }
-    if (db.hourly && spent) ins.push(['⏱️', `This month's spending cost you about <b>${workTime(spent)}</b> of work.`]);
+    if (db.hourly && spent) ins.push([ic('timer'), `This month's spending cost you about <b>${workTime(spent)}</b> of work.`]);
     const billsPaid = inMonth.filter(e => e.bill).reduce((s, e) => s + e.amount, 0);
-    if (billsPaid) ins.push(['💡', `Bills paid this month: <b>${fmt(billsPaid)}</b>, on top of daily spending.`]);
+    if (billsPaid) ins.push([ic('receipt'), `Bills paid this month: <b>${fmt(billsPaid)}</b>, on top of daily spending.`]);
     const tripSpent = inMonth.filter(e => e.trip).reduce((s, e) => s + e.amount, 0);
-    if (tripSpent) ins.push(['✈️', `Trip spending this month: <b>${fmt(tripSpent)}</b>, kept apart from your daily budget.`]);
+    if (tripSpent) ins.push([ic('plane'), `Trip spending this month: <b>${fmt(tripSpent)}</b>, kept apart from your daily budget.`]);
     for (const r of db.recurring.filter(x => x.fund)) {
       const used = inMonth.filter(e => !e.trip && !e.bill && e.cat === r.fund && e.date >= r.start).reduce((s, e) => s + e.amount, 0);
       const got = db.incomes.filter(i => i.rec === r.id && i.date.startsWith(curMonth)).reduce((s, i) => s + i.amount, 0);
-      if (used || got) ins.push([catOf(r.fund).emoji, `${esc(r.name)}: received <b>${fmt(got)}</b>, spent <b>${fmt(used)}</b> this month.`]);
+      if (used || got) ins.push([ic(catOf(r.fund).icon), `${esc(r.name)}: received <b>${fmt(got)}</b>, spent <b>${fmt(used)}</b> this month.`]);
     }
     const income = db.incomes.filter(i => i.date.startsWith(curMonth)).reduce((s, i) => s + i.amount, 0);
     if (income) {
       const out = inMonth.filter(e => e.wallet).reduce((s, e) => s + e.amount, 0);
       const kept = income - out;
-      ins.push(['💰', `Money in this month: <b>${fmt(income)}</b>. ${kept >= 0 ? `You kept <b>${fmt(kept)}</b> (${Math.round(kept / income * 100)}%).` : `You spent <b>${fmt(-kept)}</b> more than came in.`}`]);
+      ins.push([ic('banknote'), `Money in this month: <b>${fmt(income)}</b>. ${kept >= 0 ? `You kept <b>${fmt(kept)}</b> (${Math.round(kept / income * 100)}%).` : `You spent <b>${fmt(-kept)}</b> more than came in.`}`]);
     }
     $('insightWrap').classList.toggle('hidden', !ins.length);
     $('insights').innerHTML = ins.map(([i, s]) => `<li><span>${i}</span><span>${s}</span></li>`).join('');
 
     const topCat = Object.entries(monthEntries.reduce((m, e) => (m[e.cat] = (m[e.cat] || 0) + e.amount, m), {})).sort((a, b) => b[1] - a[1])[0];
-    monthSummary = `📊 ${monthName}: spent ${fmtRaw(spent)} of a ${fmtRaw(budget)} budget`
+    monthSummary = `${monthName}: spent ${fmtRaw(spent)} of a ${fmtRaw(budget)} budget`
       + (saved >= 0 ? ` (saved ${fmtRaw(saved)})` : ` (${fmtRaw(-saved)} over)`)
-      + `. ${within} of ${days.length} days under budget, best streak ${best} 🔥.`
+      + `. ${within} of ${days.length} days under budget, best streak ${best} days.`
       + (topCat ? ` Most spent on ${catOf(topCat[0]).name} (${fmtRaw(topCat[1])}).` : '');
 
     renderTrend();
@@ -3268,12 +3404,12 @@
       const r = b > 0 ? s / b : (s > 0 ? 1 : 0);
       const cls = s > b ? 'over' : r >= .8 ? 'warn' : '';
       const label = k === t ? 'Today' : dateOf(k).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' });
-      const mood = db.moods[k] ? ' ' + MOODS[db.moods[k] - 1] : '';
+      const mood = db.moods[k] ? ' ' + ic(MOODS[db.moods[k] - 1], 'mood') : '';
       return `<li data-day="${k}"><div class="info">
           <div class="title" style="display:flex;justify-content:space-between;gap:8px">
             <span>${label}${mood}</span><span class="num">${fmt(s)} <span class="muted" style="font-weight:400">/ ${fmt(b)}</span></span></div>
           <div class="meter"><i class="${cls}" style="width:${Math.min(r, 1) * 100}%"></i></div>
-        </div><span class="chev">›</span></li>`;
+        </div><span class="chev"><svg class="i" aria-hidden="true"><use href="#i-chevron-right"/></svg></span></li>`;
     }).join('') : '<li class="empty" style="display:block">No days to show for this month.</li>';
   }
   $('monPrev').addEventListener('click', () => { curMonth = shiftMonth(curMonth, -1); renderHistory(); });
@@ -3344,7 +3480,7 @@
   // Monthly category limits
   $('editLimits').addEventListener('click', () => {
     $('limitRows').innerHTML = dailyCats().map(c =>
-      `<label class="limrow"><span>${c.emoji} ${esc(c.name)}</span><input class="field num" data-lim="${c.id}" type="text" inputmode="decimal" placeholder="No limit" value="${db.limits[c.id] || ''}" autocomplete="off"></label>`).join('');
+      `<label class="limrow"><span>${ic(c.icon)} ${esc(c.name)}</span><input class="field num" data-lim="${c.id}" type="text" inputmode="decimal" placeholder="No limit" value="${db.limits[c.id] || ''}" autocomplete="off"></label>`).join('');
     $('limitSheet').classList.remove('hidden');
   });
   const closeLimits = () => $('limitSheet').classList.add('hidden');
@@ -3373,8 +3509,8 @@
     $('searchHead').textContent = `${plural(hits.length, 'result')} · ${fmt(total)}`;
     $('searchList').innerHTML = hits.length ? hits.slice(0, 200).map(e => {
       const c = catOf(e.cat);
-      const tag = e.trip ? `✈️ ${esc(tripName(e.trip))} · ` : e.bill ? '💡 Bill · ' : '';
-      return `<li data-hit="${e.id}"><div class="emoji">${c.emoji}</div>
+      const tag = e.trip ? `${ic('plane')} ${esc(tripName(e.trip))} · ` : e.bill ? `${ic('receipt')} Bill · ` : '';
+      return `<li data-hit="${e.id}"><div class="emoji">${ic(c.icon)}</div>
         <div class="info"><div class="title">${esc(e.note || c.name)}</div>
           <div class="meta">${tag}${dateOf(e.date).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })}</div></div>
         <div class="amt num">${fmt(e.amount)}</div></li>`;
@@ -3412,9 +3548,9 @@
       `<button class="swatch${db.theme === id ? ' on' : ''}" data-theme="${id}" aria-label="${id}" style="background: linear-gradient(135deg, ${a}, ${b} 60%, ${c})"></button>`).join('');
     $('hideToggle').textContent = db.hide ? 'Show amounts' : 'Hide amounts';
     $('customCatList').innerHTML = db.customCats.length
-      ? db.customCats.map(c => `<button class="chip" data-rmcat="${c.id}">${c.emoji} ${esc(c.name)} ✕</button>`).join('')
+      ? db.customCats.map(c => `<button class="chip" data-rmcat="${c.id}">${ic(c.icon)} ${esc(c.name)} ${ic('x')}</button>`).join('')
       : '<span class="muted" style="font-size: 14px">No categories of your own yet.</span>';
-    $('pinState').textContent = db.pin ? '🔒 The app asks for your PIN when you open it.' : 'Lock the app with a 4-digit PIN so others can\'t see your spending.';
+    $('pinState').textContent = db.pin ? 'The app asks for your PIN when you open it.' : 'Lock the app with a 4-digit PIN so others can\'t see your spending.';
     $('pinSet').textContent = db.pin ? 'Change PIN' : 'Set a PIN';
     $('pinRemove').classList.toggle('hidden', !db.pin);
     const n = db.entries.length;
@@ -3448,9 +3584,10 @@
   $('addCat').addEventListener('click', () => {
     const name = $('newCatName').value.trim();
     if (!name) { $('newCatName').focus(); return; }
-    db.customCats.push({ id: 'c' + uid(), emoji: $('newCatEmoji').value.trim() || '🏷️', name });
+    db.customCats.push({ id: 'c' + uid(), icon: catIcon, name });
     save();
-    $('newCatName').value = $('newCatEmoji').value = '';
+    $('newCatName').value = '';
+    catIcon = 'tag';
     renderSettings(); renderCats();
     toast(`${name} added`);
   });
@@ -3720,6 +3857,7 @@
   }
 
   function renderAll() {
+    renderIconPickers();
     processRecurring();
     spendCache = null;
     renderCats(); renderDay(); renderTrips(); renderHistory();

@@ -29,7 +29,7 @@ A small offline app for recording what I spend each day against a daily budget. 
 - **PIN lock:** asks for a 4-digit PIN on open and after 30 seconds away
 - **Wallets & income:** Cash, bKash, Bank… with live balances; record money in, move money between wallets, correct a balance
 - **Regular money in:** e.g. pocket money every 2 days — added to your wallet automatically on the day it's due, and can set your daily budget (amount ÷ days); tap one to edit its name, amount, interval, next date (± 1 day, today, tomorrow) or the date the last one arrived
-- **Funds:** regular money for one thing only (e.g. refuel money every 10 days → ⛽ Fuel fund); spending in that category comes out of the fund, not the daily budget
+- **Funds:** regular money for one thing only (e.g. refuel money every 10 days → Fuel fund); spending in that category comes out of the fund, not the daily budget
 - **Monthly category limits** with warnings on the Today screen
 - **Charts:** last 30 days (with the budget line) and last 12 months
 - **Type to add:** "tea 20" or "uber 250" — the category is guessed from past entries and keywords
@@ -47,6 +47,10 @@ A small offline app for recording what I spend each day against a daily budget. 
 1. Open **https://fmsami.github.io/daily-budget/** in **Safari** (must be Safari).
 2. Tap **Share** → **Add to Home Screen** → **Add**.
 3. Open it once from the home screen while online. After that it works fully offline.
+
+## Icons
+
+All icons are [Lucide](https://lucide.dev) (v1.70.0, ISC License, Copyright (c) Lucide Icons and Contributors), bundled inside `index.html` so the app works offline. The app never uses emojis.
 
 ## Files
 
