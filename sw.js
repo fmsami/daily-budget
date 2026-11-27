@@ -1,5 +1,5 @@
 // Offline support: serve the app from the cache, refresh the cache in the background.
-const CACHE = 'daily-budget-v16';
+const CACHE = 'daily-budget-v17';
 const ASSETS = [
   './',
   './index.html',
